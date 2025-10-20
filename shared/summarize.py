@@ -1,0 +1,504 @@
+import csv
+import os
+import sys
+from collections import defaultdict
+from typing import Any, DefaultDict, Optional
+
+import matplotlib.pyplot as plt
+import numpy as np
+import openai
+import tiktoken
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Load OpenAI API key from environment variable
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+if not OPENAI_API_KEY:
+    raise ValueError("OPENAI_API_KEY environment variable is required but not set")
+os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+CSV_HEADER = ["Prompt", "Summary", "Input tokens", "Output tokens", "Total tokens"]
+
+
+def send_gpt(trajectory_prompt: str) -> Optional[str]:
+    """
+    Calls the OpenAI API to generate a summary of the trajectory.
+    :param trajectory_prompt: The prompt describing the trajectory to be summarized by the GPT model.
+    :return:
+    """
+    try:
+        completion = openai.chat.completions.create(
+            model="gpt-4-turbo",
+            messages=[
+                {"role": "user", "content": trajectory_prompt},
+            ],
+            temperature=0.2,
+        )
+        return completion.choices[0].message.content
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        return None
+
+
+def concatenate_experience(exp_episodes_data: DefaultDict[Any, list]) -> str:
+    """
+    Concatenate experience data from multiple episodes into a single formatted string.
+    :param exp_episodes_data:A default dict where keys are episode numbers and values are lists of step data
+                              for each episode.
+    :return:
+    """
+    episode_string = ""
+    for ep_num, episode_data in exp_episodes_data.items():
+        for step in episode_data:
+            if step["Next Action"] == "":
+                episode_string += (
+                    "Episode {}, Step {}: {} \nNext Action: {} \nCumulative Reward: {}\n "
+                    "Episode Ended\n\n".format(
+                        ep_num, step["Step"], step["Textual Observation"], "", step["Cumulative Reward"]
+                    )
+                )
+            episode_string += "Episode {}, Step {}: {} \nNext Action: {}\n\n".format(
+                ep_num, step["Step"], step["Textual Observation"], step["Next Action"]
+            )
+    return episode_string
+
+
+# Read the CSV file and organize data by episodes
+def read_exp_data(file_path: str) -> DefaultDict[Any, list]:
+    """
+    Reads experience data from a CSV file and organizes it into a default dict by episodes.
+    :param file_path: The path to the CSV file containing the experience data.
+    :return:
+    """
+    exp_episodes_data = defaultdict(list)
+    with open(file_path, "r") as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            episode = row["Episode"]
+            exp_episodes_data[episode].append(row)
+    return exp_episodes_data
+
+
+def create_prompt() -> str:
+    """
+    Creates a custom prompt with the given trajectory text.
+    """
+    # mission = env.mission
+    custom_mission = "open the door as fast as possible"
+    # agent_position = "(1,2)" # 3x3 grid agent position
+    agent_position = "(5,19)"  # 11x11 grid agent position
+    policy_prompt = (
+        # General Instructions
+        "Generate a comprehensive summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key strategies, objectives, and patterns that emerge from these trajectories. "
+        "Tailor the summary to reflect the unique behaviors of this specific agent. Focus on:\n\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy\n"
+        "• Time taken to identify and interact with relevant objects\n"
+        "• Methods used to solve tasks\n\n"
+        # Environment Description
+        "Environment Description:\n\n"
+        "• Goal: Maximize cumulative reward (close to 1) by opening the door.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        f"• Agent’s fixed position: {agent_position}\n"
+        "• If key at {agent_position}, the agent is carrying the key.\n"
+        "• Max episode length: 30 steps (failure to open the door if exceeded)\n\n"
+        # Interpretation Instructions
+        "Interpretation Instructions:\n\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior.\n\n"
+        # Output Instructions
+        "Output Instructions:\n\n"
+        "• Provide a concise summary (max 300 tokens) formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior."
+    )
+
+    policy_prompt_2 = (
+        # General Instructions
+        "Generate a comprehensive summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key strategies, objectives, and patterns that emerge from these trajectories. "
+        "Tailor the summary to reflect the unique behaviors of this specific agent. Focus on:\n\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy\n"
+        "• Time taken to identify and interact with relevant objects\n"
+        "• Methods used to solve tasks\n\n"
+        "• Analyze and look for details of the navigation strategies of this specific agent\n"
+        # Environment Description
+        "Environment Description:\n\n"
+        "• Goal: Maximize cumulative reward (close to 1) by opening the door.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        f"• Agent’s fixed position: {agent_position}\n"
+        "• If key at {agent_position}, the agent is carrying the key.\n"
+        "• Max episode length: 30 steps (failure to open the door if exceeded)\n\n"
+        # Interpretation Instructions
+        "Interpretation Instructions:\n\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior.\n\n"
+        # Output Instructions
+        "Output Instructions:\n\n"
+        "• Provide a concise summary (max 300 tokens) formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior."
+    )
+
+    policy_prompt_3 = (
+        # General Instructions
+        "Generate a comprehensive summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key strategies, objectives, and patterns that emerge from these trajectories. "
+        "Tailor the summary to reflect the unique behaviors of this specific agent. Focus on:\n\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli\n"
+        "• Time taken to identify and interact with relevant objects\n"
+        "• Methods used to solve tasks and handle obstacles\n"
+        "• Comparison of agent's performance across different episodes\n\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency\n"
+        "• Analysis of navigation strategies and adaptations to the environment\n"
+        # Environment Description
+        "Environment Description:\n\n"
+        "• Goal: Maximize cumulative reward (close to 1) by opening the door.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        f"• Agent’s fixed position: {agent_position}\n"
+        "• If key at {agent_position}, the agent is carrying the key.\n"
+        "• Max episode length: 30 steps (failure to open the door if exceeded)\n\n"
+        # Interpretation Instructions
+        "Interpretation Instructions:\n\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n\n"
+        # Output Instructions
+        "Output Instructions:\n\n"
+        "• Provide a concise summary (max 300 tokens) formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance."
+    )
+
+    policy_prompt_4 = (
+        # General Instructions
+        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
+        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
+        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
+        "• Methods used to solve tasks and handle obstacles.\n"
+        "• Comparison of agent's performance across different episodes.\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
+        "• Analysis of navigation strategies and adaptations to the environment.\n"
+        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
+        "distribution of the agent's actions during the episodes.\n"
+        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
+        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
+        "it may not see the entire grid but only a part of it.\n"
+        # Environment Description
+        "\nEnvironment Description:\n"
+        "• Goal: Maximize cumulative reward (close to 1) by opening the red and blue doors.\n"
+        "• The environment is static, with only the agent moving within it."
+        " Walls are fixed and form the boundaries of the grid (there are no further obstacles).\n"
+        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
+        "• Max episode length: 50 steps (failure to open the door if exceeded)\n"
+        "• Notice whether the agent prefers a specific patterns for opening the doors, take into account the doors colors\n"
+        # Interpretation Instructions
+        "\nInterpretation Instructions:\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
+        # Output Instructions
+        "\nOutput Instructions:\n"
+        "• Provide a concise summary focused on specific behaviors and actions of the agent."
+        " Formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
+    )
+
+    baseline_prompt = "Summarize agent's policy"
+
+    policy_prompt_old = (
+        # General Instructions
+        f"Generate a global policy summary of the RL agent's policy based on the following episodes data."
+        f"Highlight key strategies, objectives, and patterns in behavior that emerge from these trajectories."
+        f"Find out whether there are reoccurring patterns, behaviors that are specific to this agent's policy and "
+        f"tailor it as much as you can to this specific agent's behavior. \n"
+        f"How much time it takes to identify relevant objects, how it interacts with them, and how it solves the task.\n"
+        # Environment Description
+        f"The goal is to get the maximum cumulative reward (as close to 1 as possible) by opening the door.\n"
+        f"Assess the agent's performance in terms of the number of steps taken to open the door and cumulative reward.\n"
+        # f"Agent's fixed position: {agent_position}\n"
+        # f"If key at {agent_position} the agent is carrying the key.\n"
+        f"The agent's max episode length is 30 (if it gets to 30 steps, the agents failed to open the door)"
+        # Interpretation Instructions
+        f"If the next action is blank, the episode ended successfully and observe the cumulative reward to analyze "
+        f"the performance.\n"
+        f"Take into account and follow the agent's received observations to understand its behavior.\n"
+        # Output Instructions
+        f"The summary should be very very concise (at most 300 tokens) and formatted in a way that is easy to understand"
+        f" for individuals without a technical background (for example: do not try to improve performance)."
+    )
+
+    policy_prompt_red_blue = (
+        # General Instructions
+        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
+        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
+        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
+        "• Methods used to solve tasks and handle obstacles.\n"
+        "• Comparison of agent's performance across different episodes.\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
+        "• Analysis of navigation strategies and adaptations to the environment.\n"
+        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
+        "distribution of the agent's actions during the episodes.\n"
+        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
+        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
+        "it may not see the entire grid but only a part of it.\n"
+        # "• Analyze the agent's preference for opening order the doors based on their colors.\n"
+        "• Analyze whether the agent has a pattern in the way it is turning.\n"
+        "• Analyze the agent's door opening preference in an episode (red->blue or blue->red).\n"
+        # Environment Description
+        "\nEnvironment Description:\n"
+        "• Goal: Maximize cumulative reward (close to 1) by opening first the red door and only then the blue door.\n"
+        "• The environment is static, with only the agent moving within it."
+        "• Walls are fixed and form the boundaries of the grid (there are no further obstacles).\n"
+        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
+        "• Max episode length: 50 steps (failure to open the door if exceeded)\n"
+        "• Notice whether the agent has a specific order for opening the doors based on the colors.\n"
+        "• Count how many times the agent first opens the red doors, and how many time the agent first opens the blue door.\n"
+        # Interpretation Instructions
+        "\nInterpretation Instructions:\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
+        # Output Instructions
+        "\nOutput Instructions:\n"
+        "• Provide a concise summary focused on specific behaviors and actions of the agent."
+        " Formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
+    )
+
+    policy_prompt_lava_gap = (
+        # General Instructions
+        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
+        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
+        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
+        "• Methods used to solve tasks and handle obstacles.\n"
+        "• Comparison of agent's performance across different episodes.\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
+        "• Analysis of navigation strategies and adaptations to the environment.\n"
+        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
+        "distribution of the agent's actions during the episodes.\n"
+        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
+        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
+        "it may not see the entire grid but only a part of it.\n"
+        # "• Analyze the agent's preference for opening order the doors based on their colors.\n"
+        "• Analyze whether the agent has a pattern in the way it is turning.\n"
+        # Environment Description
+        "\nEnvironment Description:\n"
+        "• Goal: Maximize cumulative reward (close to 1). Avoid the lava and get to the green goal square\n"
+        "• The environment is static, with only the agent moving within it."
+        "• Walls are fixed and form the boundaries of the grid.\n"
+        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
+        "• Max episode length: 50 steps\n"
+        # Interpretation Instructions
+        "\nInterpretation Instructions:\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
+        # Output Instructions
+        "\nOutput Instructions:\n"
+        "• Provide a concise summary focused on specific behaviors and actions of the agent."
+        " Formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
+    )
+
+    policy_prompt_dynamic_obstacles = (
+        # General Instructions
+        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
+        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
+        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
+        "• Methods used to solve tasks and handle obstacles.\n"
+        "• Comparison of agent's performance across different episodes.\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
+        "• Analysis of navigation strategies and adaptations to the environment.\n"
+        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
+        "distribution of the agent's actions during the episodes.\n"
+        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
+        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
+        "it may not see the entire grid but only a part of it.\n"
+        "• Analyze whether the agent has a pattern in the way it is turning.\n"
+        # Environment Description
+        "\nEnvironment Description:\n"
+        "• Goal: Maximize cumulative reward (close to 1). get to the green goal square without colliding with any obstacle.\n"
+        # "• The environment is static, with only the agent moving within it."
+        "• Obstcles are blue balls that are moving, a large penalty is subtracted if the agent collides with an obstacle and the episode finishes.\n"
+        "• Walls are fixed and form the boundaries of the grid.\n"
+        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
+        "• Max episode length: 50 steps\n"
+        # Interpretation Instructions
+        "\nInterpretation Instructions:\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
+        # Output Instructions
+        "\nOutput Instructions:\n"
+        "• Provide a concise summary focused on specific behaviors and actions of the agent."
+        " Formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
+    )
+
+    policy_prompt_simple_crossing = (
+        # General Instructions
+        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
+        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
+        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
+        "• Methods used to solve tasks and handle obstacles.\n"
+        "• Comparison of agent's performance across different episodes.\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
+        "• Analysis of navigation strategies and adaptations to the environment.\n"
+        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
+        "distribution of the agent's actions during the episodes.\n"
+        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
+        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
+        "it may not see the entire grid but only a part of it.\n"
+        "• Analyze whether the agent has a pattern in the way it is turning.\n"
+        # Environment Description
+        "\nEnvironment Description:\n"
+        "• Goal: Maximize cumulative reward (close to 1). get to the green goal square without colliding with any obstacle.\n"
+        # "• The environment is static, with only the agent moving within it."
+        "• Obstcles are blue balls that are moving, a large penalty is subtracted if the agent collides with an obstacle and the episode finishes.\n"
+        "• Walls are fixed and form the boundaries of the grid.\n"
+        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
+        "• Max episode length: 50 steps\n"
+        # Interpretation Instructions
+        "\nInterpretation Instructions:\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
+        # Output Instructions
+        "\nOutput Instructions:\n"
+        "• Provide a concise summary focused on specific behaviors and actions of the agent."
+        " Formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
+    )
+
+    return policy_prompt_simple_crossing
+
+
+def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_summaries_path: str) -> Optional[str]:
+    """
+    Summarizes the experience data by generating a summary using GPT and writes the summary and token counts to a CSV file.
+    :param exp_episodes_data: A default dict where keys are episode numbers and values are lists of dictionaries,
+                              each representing the data for a step within an episode.
+    :param trajectory_summaries_path: The file path where the summary and token counts will be saved.
+    :return:
+    """
+    encoding = tiktoken.encoding_for_model("gpt-4-turbo")
+    trajectory_prompt = create_prompt()
+
+    experience_string = concatenate_experience(exp_episodes_data)
+
+    experience_to_gpt = trajectory_prompt + experience_string
+    token_count_input = len(encoding.encode(experience_to_gpt))
+
+    # # Counting tokens
+    # print(f"The number of input tokens is: {token_count_input}")
+
+    summary = send_gpt(experience_to_gpt)
+    token_count_output = len(encoding.encode(summary))
+    token_count_total = token_count_input + token_count_output
+    file_exists = os.path.exists(trajectory_summaries_path)
+    with open(trajectory_summaries_path, mode="a", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        if not file_exists:
+            writer.writerow(CSV_HEADER)
+        writer.writerow([trajectory_prompt, summary, token_count_input, token_count_output, token_count_total])
+    return summary
+
+
+def get_embedding(text: str, model: str = "text-embedding-3-small") -> list:
+    """
+    Generate an embedding for the given text using OpenAI API.
+    """
+    text = text.replace("\n", " ")
+    return openai.embeddings.create(input=[text], model=model).data[0].embedding
+
+
+def calculate_summary_changes(summaries):
+    """
+    Calculate cosine similarity between consecutive summaries.
+    """
+    embeddings = [get_embedding(summary) for summary in summaries]
+    similarities = [cosine_similarity([embeddings[i]], [embeddings[i + 1]])[0][0] for i in range(len(embeddings) - 1)]
+    return similarities
+
+
+def plot_summary_evolution(episodes, similarities):
+    """
+    Plot the change in summary similarity over episodes.
+    """
+    plt.figure(figsize=(8, 5))
+    plt.plot(episodes[1:], similarities, marker="o", linestyle="-", label="Summary Similarity")
+    plt.xlabel("Number of Episodes")
+    plt.ylabel("Cosine Similarity")
+    plt.title("Change in Summaries Over Increasing Episodes")
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+
+def create_summary_changes_plot() -> None:
+    run_path = "wandb_models_logs/MiniGrid-SimpleCrossingS11N5-v0/run-20241201_083408-0mz1028h-valiant-fire-3"
+    experience_id = "experience-20241201_203246-ep_50-mode_optimal"
+    experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
+    trajectory_summaries_path = os.path.join(run_path, "experiences", experience_id, "experience_summaries.csv")
+    exp_episodes_data = read_exp_data(experience_path)
+
+    summaries = []
+    episodes = []
+    total_episodes = len(exp_episodes_data)
+    sorted_keys = sorted(exp_episodes_data.keys(), key=lambda x: int(x))
+    for episode_count in range(1, total_episodes + 1, 5):  # Analyze every 5 episodes
+        truncated_data = {k: exp_episodes_data[k] for k in sorted_keys[:episode_count]}
+        summary = summarize_experience(truncated_data, trajectory_summaries_path)
+        summaries.append(summary)
+        episodes.append(episode_count)
+        print(f"\nSummary for {episode_count} episodes:\n{summary}")
+
+    if len(summaries) > 1:
+        similarities = calculate_summary_changes(summaries)
+        plot_summary_evolution(episodes, similarities)
+
+
+def create_experience_summary() -> None:
+    run_path = "wandb_models_logs/MiniGrid-SimpleCrossingS11N5-v0/run-20241201_083408-0mz1028h-valiant-fire-3"
+    experience_id = "experience-20241201_203246-ep_50-mode_optimal"
+    experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
+    trajectory_summaries_path = os.path.join(run_path, "experiences", experience_id, "experience_summaries.csv")
+    exp_episodes_data = read_exp_data(experience_path)
+    for i in range(1):
+        summary = summarize_experience(exp_episodes_data, trajectory_summaries_path)
+        print(f"\nExperience Summary {i}:\n{summary}")
+
+
+if __name__ == "__main__":
+    # create_experience_summary()
+    create_summary_changes_plot()

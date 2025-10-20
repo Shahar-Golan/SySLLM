@@ -1,0 +1,136 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+
+# Conda
+.conda/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.envrc
+
+# API Keys (security)
+*api_key*
+*API_KEY*
+secrets.txt
+credentials.json
+
+# Model checkpoints and logs
+wandb_models_logs/
+trained_agents/
+logdir/
+logs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+best_model/
+
+# WandB
+wandb/
+*.wandb
+
+# Experience and data directories
+experience_dir/
+experiences/
+data/
+datasets/
+
+# Video recordings
+*.mp4
+*.avi
+*.gif
+videos/
+training_videos/
+recordings/
+
+# CSV and data files (large)
+*.csv
+experience_steps.csv
+experience_summaries.csv
+
+# Statistical outputs
+*.png
+*.jpg
+*.jpeg
+plots/
+figures/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.cache
+
+# DreamerV3 (cloned separately)
+dreamerv3_torch/
+
+# Compiled extensions
+*.o
+*.a
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Documentation build
+docs/_build/
+site/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Profiling
+*.prof
+*.lprof
+
+# Archive/old code
+archive/

@@ -1,0 +1,8 @@
+# Git submodules configuration
+# Note: dreamerv3_torch should be cloned manually for now
+# If you want to make it a proper submodule, uncomment below:
+
+# [submodule "dreamerv3_torch"]
+#     path = dreamerv3_torch
+#     url = https://github.com/NM512/dreamerv3-torch.git
+
