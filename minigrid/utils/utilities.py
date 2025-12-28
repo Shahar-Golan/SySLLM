@@ -1,16 +1,14 @@
 import os
-
-import yaml
 from datetime import datetime
 
 import gymnasium as gym
+import yaml
 from gymnasium import spaces
-from minigrid.wrappers import FlatObsWrapper
-
 from stable_baselines3.common.callbacks import BaseCallback
 
 # from minigrid_language_wrapper.text_wrapper import MinigridTextObservationWrapper
-from envs.text_wrapper import MinigridTextObservationWrapperCoordinates
+from minigrid.utils.text_wrapper import MinigridTextObservationWrapperCoordinates
+from minigrid.wrappers import FlatObsWrapper
 
 
 # Need to revise this code
@@ -22,9 +20,9 @@ class MyLoggerCallback(BaseCallback):
     def _on_step(self) -> bool:
         # Increment the episode count whenever an episode ends
         print(self.locals)
-        if 'episode' in self.locals:
+        if "episode" in self.locals:
             self.episode_count += 1
-            self.logger.record('episode/count', self.episode_count, exclude='stdout')
+            self.logger.record("episode/count", self.episode_count, exclude="stdout")
         return True
 
 
@@ -32,7 +30,7 @@ def get_timestamp():
     return datetime.now().strftime("%Y%m%d_%H%M%S")
 
 
-def save_config(config, filename='config.yaml'):
+def save_config(config, filename="config.yaml"):
     # Extract the directory path from the full filename path
     dir_path = os.path.dirname(filename)
 
@@ -40,28 +38,28 @@ def save_config(config, filename='config.yaml'):
     if dir_path:  # directory path could be empty string if filename doesn't include a path
         os.makedirs(dir_path, exist_ok=True)
 
-    with open(filename, 'w') as f:
+    with open(filename, "w") as f:
         yaml.dump(config, f, default_flow_style=False)
 
 
-def load_config(filename='config.yaml'):
-    with open(filename, 'r') as f:
+def load_config(filename="config.yaml"):
+    with open(filename, "r") as f:
         config = yaml.safe_load(f)
     return config
 
 
 def register_custom_envs():
     gym.register(
-        id='MiniGrid-SeqUnlock-v0',
-        entry_point='envs.unlocked_modified_envs:SeqUnlockEnv',
+        id="MiniGrid-SeqUnlock-v0",
+        entry_point="envs.unlocked_modified_envs:SeqUnlockEnv",
     )
     gym.register(
-        id='MiniGrid-ExploreUnlock-v0',
-        entry_point='envs.unlocked_modified_envs:ExploreUnlockEnv',
+        id="MiniGrid-ExploreUnlock-v0",
+        entry_point="envs.unlocked_modified_envs:ExploreUnlockEnv",
     )
     gym.register(
-        id='MiniGrid-ModGridUnlock-v0',
-        entry_point='envs.advanced_unlocked_custom:ModGridUnlockEnv',
+        id="MiniGrid-ModGridUnlock-v0",
+        entry_point="envs.advanced_unlocked_custom:ModGridUnlockEnv",
     )
 
 
@@ -69,13 +67,10 @@ class FlatAndTextWrapper(FlatObsWrapper):
     def __init__(self, env, *args, **kwargs):
         env = MinigridTextObservationWrapperCoordinates(env)
         super().__init__(env, *args, **kwargs)
-        self.observation_space = spaces.Dict({
-            'image': env.observation_space,
-            'text': spaces.Text(max_length=4096)
-        })
+        self.observation_space = spaces.Dict({"image": env.observation_space, "text": spaces.Text(max_length=4096)})
 
     def observation(self, obs):
-        modified_obs = {'text': obs['text'], 'flat': super().observation(obs)}
+        modified_obs = {"text": obs["text"], "flat": super().observation(obs)}
         return modified_obs
 
 
@@ -85,6 +80,6 @@ def find_key_position(env):
         for j in range(grid.height):
             cell = grid.get(i, j)
             if cell:
-                if cell.type == 'key':
+                if cell.type == "key":
                     key_position = (i, j)
                     return key_position
