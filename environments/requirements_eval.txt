@@ -1,0 +1,72 @@
+# ============================================
+# SySLLM - Requirements for Model Evaluation
+# For evaluating trained MiniGrid agents
+# Python 3.9+ recommended
+# ============================================
+
+# ==========================================
+# Deep Learning (Inference Only)
+# ==========================================
+torch>=2.0.0
+torchvision
+
+# ==========================================
+# RL Model Loading (Stable-Baselines3)
+# ==========================================
+stable-baselines3==2.3.0
+sb3-contrib
+
+# ==========================================
+# RL Environments (MiniGrid)
+# ==========================================
+gymnasium==0.29.1
+minigrid==2.3.1
+farama-notifications==0.0.4
+
+# ==========================================
+# Scientific Computing
+# ==========================================
+numpy>=1.24.0,<2.0.0
+scipy>=1.10.0
+pandas>=1.5.0
+
+# ==========================================
+# Visualization & Video Recording
+# ==========================================
+matplotlib>=3.7.0
+pyparsing>=3.0.0
+kiwisolver>=1.3.0
+fonttools>=4.30.0
+cycler>=0.10.0
+opencv-python>=4.9.0
+imageio>=2.34.0
+imageio-ffmpeg>=0.4.9
+pillow>=10.0.0
+pygame-ce>=2.5.0
+
+# Note: moviepy excluded for inference-only evaluation
+# If video recording is needed later, install separately: pip install moviepy
+
+# ==========================================
+# Data Processing & Utilities
+# ==========================================
+pyyaml>=6.0
+tqdm>=4.66.0
+cloudpickle>=3.0.0
+psutil>=5.9.0
+rich>=13.7.0
+
+# ==========================================
+# Optional: Experiment Tracking (for logging results)
+# ==========================================
+tensorboard>=2.14.0
+wandb>=0.15.0
+
+# ==========================================
+# Optional: NLP for report generation
+# ==========================================
+openai>=1.0.0
+
+# Note: spacy requires C++ build tools on Windows
+# If needed, use: conda install spacy (easier than pip on Windows)
+# spacy==3.6.1

@@ -27,9 +27,9 @@ from stable_baselines3.common.vec_env import VecNormalize, VecVideoRecorder
 from torch import nn
 from wandb.integration.sb3 import WandbCallback
 
-import minigrid
-from minigrid.utils.constants import wrapper_mapping
-from minigrid.utils.utilities import get_timestamp, register_custom_envs, save_config
+import minigrid_local
+from minigrid_local.utils.constants import wrapper_mapping
+from minigrid_local.utils.utilities import get_timestamp, register_custom_envs, save_config
 from minigrid.wrappers import FlatObsWrapper
 
 # # Custom CNN-based feature extractor

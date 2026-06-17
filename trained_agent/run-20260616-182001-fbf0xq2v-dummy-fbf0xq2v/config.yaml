@@ -1,0 +1,29 @@
+env:
+  env_id: MiniGrid-Dynamic-Obstacles-8x8-v0
+  n_envs: 16
+  normalize: true
+  normalize_kwargs:
+    norm_obs: true
+    norm_reward: false
+  wrapper_class: FlatObsWrapper
+hyperparameters:
+  batch_size: 256
+  clip_range: 0.1
+  ent_coef: 0.01
+  gae_lambda: 0.95
+  gamma: 0.99
+  learning_rate: 0.0001
+  n_epochs: 30
+  n_steps: 2048
+  policy: MlpPolicy
+  seed: 1
+run:
+  algo: PPO
+  env: MiniGrid-Dynamic-Obstacles-16x16-v0
+  record_final_video: false
+  record_training_videos: false
+  run_id: fbf0xq2v
+  run_name: dummy-fbf0xq2v
+  seed: 1
+  total_timesteps: 2000000.0
+  wandb_track: disabled

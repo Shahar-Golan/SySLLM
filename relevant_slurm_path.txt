@@ -1,0 +1,1 @@
+(venv_minigrid) [shahar.golan@athena-login SySLLM]$ PYTHONPATH=$PWD python -u -m minigrid.build_experience --env MiniGrid-Dynamic-Obstacles-16x16-v0 --model_path wandb_models_logs/MiniGrid-Dynamic-Obstacles-16x16-v0/run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v/best_model/best_model.zip

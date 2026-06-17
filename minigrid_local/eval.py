@@ -9,7 +9,7 @@ from stable_baselines3.common.vec_env import VecVideoRecorder, VecNormalize
 
 from utils.utilities import load_config, register_custom_envs, get_timestamp
 from utils.constants import wrapper_mapping
-from minigrid.utils.translate_actions import Actions
+from minigrid_local.utils.translate_actions import Actions
 
 
 def eval_agent(run_path: str,

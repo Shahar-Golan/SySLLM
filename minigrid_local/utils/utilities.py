@@ -7,7 +7,6 @@ from gymnasium import spaces
 from stable_baselines3.common.callbacks import BaseCallback
 
 # from minigrid_language_wrapper.text_wrapper import MinigridTextObservationWrapper
-from minigrid.utils.text_wrapper import MinigridTextObservationWrapperCoordinates
 from minigrid.wrappers import FlatObsWrapper
 
 

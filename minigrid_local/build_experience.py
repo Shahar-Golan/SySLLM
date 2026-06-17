@@ -9,14 +9,13 @@ import numpy as np
 from PIL import Image
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
-from utils.record_png_to_mp4 import record_png_to_mp4
-from utils.utilities import get_timestamp, load_config, register_custom_envs
 
-from minigrid.utils.text_wrapper import (
+from minigrid_local.utils.utilities import get_timestamp, load_config, register_custom_envs
+from minigrid_local.utils.text_wrapper import (
     MinigridTextObservationWrapperCoordinates,
     MinigridTextObservationWrapperFull,
 )
-from minigrid.utils.translate_actions import Actions, translate_action
+from minigrid_local.utils.translate_actions import Actions, translate_action
 from minigrid.wrappers import FlatObsWrapper
 
 # Constants
@@ -215,7 +214,8 @@ def build_experience_data(
         print(f"ep{ep_num}_reward: {ep_reward}")
         total_reward += ep_reward
     print(f"mean_ep_reward: {total_reward / num_episodes}")
-    record_png_to_mp4(image_folder=experience_dir, fps=5)
+    # Video recording not needed for CSV generation
+    # record_png_to_mp4(image_folder=experience_dir, fps=5)
 
 
 def create_experience() -> None:
@@ -223,7 +223,7 @@ def create_experience() -> None:
 
     # Choose model's path
     run_path: str = (
-        "wandb_models_logs/MiniGrid-Dynamic-Obstacles-16x16-v0/run-20241202_181626-j8e64raa-eager-firebrand-5"
+        "trained_agent/run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v"
     )
 
     build_experience_data(run_path=run_path, save_files=True, num_episodes=50, max_steps=50, mode="optimal")
