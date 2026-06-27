@@ -26,13 +26,13 @@ from dreamerv3_torch import tools
 from dreamerv3_torch.dreamer import Dreamer
 from tqdm import tqdm
 
-import crafter
-from crafter.agents.agent_types import AgentType
-from crafter.agents.config import reward_functions
-from crafter.agents.recorder import MyRecorder
-from crafter.utils import description as crafter_description
-from crafter.utils.action_captioner import ActionCaptioner
-from crafter.utils.captioner import ObsCaptioner
+import crafter_local
+from crafter_local.agents.agent_types import AgentType
+from crafter_local.agents.config import reward_functions
+from crafter_local.agents.recorder import MyRecorder
+from crafter_local.utils import description as crafter_description
+from crafter_local.utils.action_captioner import ActionCaptioner
+from crafter_local.utils.captioner import ObsCaptioner
 
 CSV_HEADER = ["episode", "step", "obs_text", "act_text", "reward", "cumulative_reward"]
 
@@ -86,7 +86,7 @@ def evaluate_dreamer(
     csv_file_path = outdir / "experience_steps.csv"
 
     # Create environment
-    env = crafter.Env()
+    env = crafter_local.Env()
     if save_files:
         env = MyRecorder(
             env=env,

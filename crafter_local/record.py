@@ -12,12 +12,12 @@ import tqdm
 from stable_baselines3 import PPO
 from tqdm import tqdm
 
-from mod_agents.AgentType import AgentType
-from mod_agents.div_agents_config import reward_functions
-from mod_agents.MyRecorder import MyRecorder
-from utils import crafter_description
-from utils.action_captioner import ActionCaptioner
-from utils.crafter_captioner import ObsCaptioner
+from crafter_local.agents.agent_types import AgentType
+from crafter_local.agents.config import reward_functions
+from crafter_local.agents.recorder import MyRecorder
+from crafter_local.utils import description as crafter_description
+from crafter_local.utils.action_captioner import ActionCaptioner
+from crafter_local.utils.captioner import ObsCaptioner
 
 os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 
@@ -25,7 +25,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "1"
 CSV_HEADER = ["episode", "step", "obs_text", "act_text", "reward", "cummulative_reward", "image_path"]
 
 
-def create_experience(save_files=True, save_video=False, rand_agent=True, num_episodes=1) -> None:
+def create_experience(save_files=True, save_video=False, rand_agent=False, num_episodes=1) -> None:
     # chosen_agent = "DEFAULT-250227_204913"
     reward_agent_type = AgentType.DEFAULT
     chosen_agent = reward_agent_type.name
@@ -42,7 +42,8 @@ def create_experience(save_files=True, save_video=False, rand_agent=True, num_ep
     csv_file_path = outdir / "experience_steps.csv"
 
     env = crafter.Env()
-    # model = PPO.load(str(model_path))
+    model_path = Path("trained_agents_crafter/DEFAULT-260623_152230/best_model/best_model.zip")
+    model = PPO.load(str(model_path))
     if save_files:
         env = MyRecorder(
             env=env,
@@ -77,9 +78,10 @@ def create_experience(save_files=True, save_video=False, rand_agent=True, num_ep
 
         while not done:
             random_action = env.action_space.sample()
-            # action, _ = model.predict(obs, deterministic=True)
             if rand_agent:
                 action = random_action
+            else:
+                action, _ = model.predict(obs, deterministic=True)
             act_text = act_captioner.caption(action)
             if save_files:
                 # Save the observation image

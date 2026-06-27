@@ -1,11 +1,11 @@
-from mod_agents.agents_callbacks import (
+from crafter_local.agents.custom_callbacks import (
     HunterRolloutCallback,
     MinerRolloutCallback,
     SleeperRolloutCallback,
     WoodcutterRolloutCallback,
 )
-from mod_agents.AgentType import AgentType
-from mod_agents.custom_reward_agents import (
+from crafter_local.agents.agent_types import AgentType
+from crafter_local.agents.custom_rewards import (
     custom_reward_hunter,
     custom_reward_miner,
     custom_reward_sleeper,

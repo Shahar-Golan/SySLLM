@@ -24,11 +24,11 @@ from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env.base_vec_env import VecEnv
 from wandb.integration.sb3 import WandbCallback
 
-import crafter
-from crafter.agents.agent_types import AgentType
-from crafter.agents.callbacks import AchievementCountCallback
-from crafter.agents.config import callback_agent_function, reward_functions
-from crafter.agents.reward_wrapper import RewardWrapper
+import crafter_local
+from crafter_local.agents.agent_types import AgentType
+from crafter_local.agents.callbacks import AchievementCountCallback
+from crafter_local.agents.config import callback_agent_function, reward_functions
+from crafter_local.agents.reward_wrapper import RewardWrapper
 
 
 def train_agent(agent_type: AgentType = AgentType.DEFAULT, wandb_mode: bool = True):

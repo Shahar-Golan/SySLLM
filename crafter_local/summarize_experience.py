@@ -15,6 +15,7 @@ Dependencies:
 
 import csv
 import os
+import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -23,8 +24,8 @@ from typing import Any, DefaultDict, Optional
 import openai
 import tiktoken
 
-from crafter.utils import description as crafter_description
-from crafter.utils.prompts import summarize_episode_prompt, summarize_summaries_prompt
+from crafter_local.utils import description as crafter_description
+from crafter_local.utils.prompts import summarize_episode_prompt, summarize_summaries_prompt
 
 # Access the API key
 api_key = os.getenv("OPENAI_API_KEY")
@@ -197,9 +198,32 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
 
 
 def create_experience_summary() -> None:
-    exp_path_dir = Path("experience_dir/dreamerv3_DEFAULT/exp_250326_170941")
+    parser = argparse.ArgumentParser(description="Summarize Crafter experience trajectories")
+    parser.add_argument(
+        "--exp-dir",
+        type=str,
+        default=None,
+        help="Path to an experience directory containing experience_steps.csv",
+    )
+    args = parser.parse_args()
+
+    if args.exp_dir:
+        exp_path_dir = Path(args.exp_dir)
+    else:
+        default_root = Path("experience_dir/DEFAULT")
+        candidates = sorted([p for p in default_root.glob("exp_*") if p.is_dir()])
+        if not candidates:
+            raise FileNotFoundError(
+                "No experience directories found under experience_dir/DEFAULT. "
+                "Run 'python -m crafter_local.record' first or pass --exp-dir."
+            )
+        exp_path_dir = candidates[-1]
+
     exp_path = exp_path_dir / "experience_steps.csv"
     summaries_path = exp_path_dir / "experience_summaries.csv"
+    if not exp_path.exists():
+        raise FileNotFoundError(f"Experience CSV not found: {exp_path}")
+
     exp_episodes_data = read_exp_data(exp_path)
     summary = summarize_experience(exp_episodes_data, summaries_path)
     print(f"\nExperience Summary:\n{summary}")

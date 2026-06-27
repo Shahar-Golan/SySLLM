@@ -1,4 +1,4 @@
-import crafter
+import crafter_local
 from stable_baselines3 import PPO
 
 
@@ -79,7 +79,7 @@ if __name__ == "__main__":
         "length": 10000,
         "seed": None,
     }
-    env = crafter.Env(**env_kwargs)
+    env = crafter_local.Env(**env_kwargs)
 
     # Evaluate the hunter agent
     (
