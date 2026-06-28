@@ -1,13 +1,13 @@
 from typing import List, Optional
 
-import crafter_local
+import crafter
 import numpy as np
 
 
 class ObsCaptioner:
     """Generates a natural language summary of the current Crafter game state with spatial awareness."""
 
-    def __init__(self, env: crafter_local.Env):
+    def __init__(self, env: crafter.Env):
         # assert isinstance(env, crafter.Env) or isinstance(
         #     env, crafter.Recorder
         # ), "env must be an instance of crafter.Env."
@@ -69,7 +69,7 @@ class ObsCaptioner:
 class GridCaptioner:
     """Generates either a summarized or full grid-based description of the environment."""
 
-    def __init__(self, env: crafter_local.Env):
+    def __init__(self, env: crafter.Env):
         # assert isinstance(env, crafter.Env), "env must be an instance of crafter.Env."
         self.env = env
 

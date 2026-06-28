@@ -24,8 +24,17 @@ from typing import Any, DefaultDict, Optional
 import openai
 import tiktoken
 
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
 from crafter_local.utils import description as crafter_description
 from crafter_local.utils.prompts import summarize_episode_prompt, summarize_summaries_prompt
+
+if load_dotenv is not None:
+    # Load environment variables from project .env when available.
+    load_dotenv()
 
 # Access the API key
 api_key = os.getenv("OPENAI_API_KEY")
@@ -70,6 +79,7 @@ def concatenate_experience(exp_episodes_data: DefaultDict[Any, list]) -> str:
     episode_string = ""
     for ep_num, episode_data in exp_episodes_data.items():
         for step in episode_data:
+            cumulative_reward = step.get("cumulative_reward", step.get("cummulative_reward", ""))
             episode_string += (
                 "Episode {}, Step {}: {} \nNext Action: {} \nStep Reward {}, Cumulative Reward: {}\n "
                 "Episode Ended\n\n".format(
@@ -78,7 +88,7 @@ def concatenate_experience(exp_episodes_data: DefaultDict[Any, list]) -> str:
                     step["obs_text"],
                     step["act_text"],
                     step["reward"],
-                    step["cumulative_reward"],
+                    cumulative_reward,
                 )
             )
     return episode_string
@@ -148,7 +158,7 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
 
         print(f"Episode {episode} Summary:\n{summary}")
 
-        token_count_output = len(encoding.encode(summary))
+        token_count_output = len(encoding.encode(summary)) if summary else 0
         token_count_total = token_count_input + token_count_output
         file_exists = os.path.exists(trajectory_summaries_path)
 
@@ -168,6 +178,10 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
             )
 
     # Final summary of all episode summaries
+    if not episode_summaries:
+        print("No episode summaries were generated. Check OPENAI_API_KEY and try again.")
+        return None
+
     combined_summary_input = "\n\n".join(
         [f"Episode {idx+1} Summary:\n{summary}" for idx, summary in enumerate(episode_summaries)]
     )
@@ -175,7 +189,8 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
     sum_sums_to_gpt = crafter_info_prompt + sum_sums_prompt + combined_summary_input
     token_count_input = len(encoding.encode(sum_sums_to_gpt))
     final_summary = send_gpt(sum_sums_to_gpt)
-    token_count_output = len(encoding.encode(summary))
+    token_count_output = len(encoding.encode(final_summary)) if final_summary else 0
+    token_count_total = token_count_input + token_count_output
 
     # Write the final summary to the CSV file
     file_exists = os.path.exists(trajectory_summaries_path)
