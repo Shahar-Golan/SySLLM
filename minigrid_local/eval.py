@@ -1,5 +1,6 @@
 import os
 import sys
+import argparse
 from typing import Dict, Any
 
 import numpy as np
@@ -7,18 +8,19 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env import VecVideoRecorder, VecNormalize
 
-from utils.utilities import load_config, register_custom_envs, get_timestamp
-from utils.constants import wrapper_mapping
+from minigrid_local.utils.utilities import load_config, register_custom_envs, get_timestamp
+from minigrid_local.utils.constants import wrapper_mapping
 from minigrid_local.utils.translate_actions import Actions
 
 
-def eval_agent(run_path: str,
+def eval_agent(best_model_path: str,
                config: Dict[str, Any],
                num_episodes: int = 5,
                record_agent: bool = False,
                video_folder: str = 'eval_videos',
                name_prefix: str = 'eval_video',
                max_steps: int = 50):
+    run_path = os.path.dirname(best_model_path.rstrip(os.sep))
     env_kwargs = config['env'].get('env_kwargs', {})
     env_kwargs.update({'max_steps': max_steps})
     env = make_vec_env(
@@ -35,7 +37,7 @@ def eval_agent(run_path: str,
                                 venv=env)
         env.training = False
 
-    model = PPO.load(path=os.path.join(run_path, 'best_model', 'best_model.zip'), env=env)
+    model = PPO.load(path=os.path.join(best_model_path, 'best_model.zip'), env=env)
 
     if record_agent:
         env = VecVideoRecorder(env, video_folder=run_path + '/' + video_folder,
@@ -92,20 +94,46 @@ def eval_agent(run_path: str,
     #       f"episodes: {total_reward.item() / (num_episodes - count_failed_episodes)}")
 
 
-def run_eval_agent() -> None:
+def run_eval_agent(best_model_path: str,
+                   config_path: str = None,
+                   num_episodes: int = 500,
+                   record_agent: bool = False,
+                   video_folder: str = 'eval_videos',
+                   name_prefix: str = 'eval_video',
+                   max_steps: int = 70) -> None:
     """
     Register custom environments, load the configuration, and evaluate the agent.
-    :return:
     """
     register_custom_envs()
-    run_path = "wandb_models_logs/MiniGrid-SimpleCrossingS11N5-v0/run-20241201_083408-0mz1028h-valiant-fire-3"
-    config = load_config(run_path + '/' + 'config.yaml')
-    eval_agent(run_path=run_path,
+    if config_path is None:
+        run_path = os.path.dirname(best_model_path.rstrip(os.sep))
+        config_path = os.path.join(run_path, 'config.yaml')
+
+    config = load_config(config_path)
+    eval_agent(best_model_path=best_model_path,
                config=config,
-               num_episodes=500,
-               record_agent=False,
-               max_steps=70)
+               num_episodes=num_episodes,
+               record_agent=record_agent,
+               video_folder=video_folder,
+               name_prefix=name_prefix,
+               max_steps=max_steps)
 
 
 if __name__ == '__main__':
-    run_eval_agent()
+    parser = argparse.ArgumentParser(description='Evaluate a trained MiniGrid agent.')
+    parser.add_argument('--best-model-path', required=True, help='Path to the run best_model directory')
+    parser.add_argument('--config-path', default=None, help='Path to the run config.yaml file')
+    parser.add_argument('--num-episodes', type=int, default=500)
+    parser.add_argument('--record-agent', action='store_true')
+    parser.add_argument('--video-folder', default='eval_videos')
+    parser.add_argument('--name-prefix', default='eval_video')
+    parser.add_argument('--max-steps', type=int, default=70)
+    args = parser.parse_args()
+
+    run_eval_agent(best_model_path=args.best_model_path,
+                   config_path=args.config_path,
+                   num_episodes=args.num_episodes,
+                   record_agent=args.record_agent,
+                   video_folder=args.video_folder,
+                   name_prefix=args.name_prefix,
+                   max_steps=args.max_steps)

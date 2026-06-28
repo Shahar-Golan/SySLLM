@@ -1,6 +1,0 @@
-# run the trained agent on the crafter enviroment
-python -m crafter_local.record
-
-# produce a textual summary based on the experience
-python -m crafter_local.summarize_experience --exp-dir "experience_dir\DEFAULT\exp_260627_201515_reward_DEFAULT"
-

@@ -1,4 +1,5 @@
 import csv
+import argparse
 import os
 import random
 import sys
@@ -218,16 +219,18 @@ def build_experience_data(
     # record_png_to_mp4(image_folder=experience_dir, fps=5)
 
 
-def create_experience() -> None:
+def create_experience(run_path: str, num_episodes: int = 50, max_steps: int = 50, mode: str = "optimal") -> None:
     register_custom_envs()
 
-    # Choose model's path
-    run_path: str = (
-        "trained_agent/run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v"
-    )
-
-    build_experience_data(run_path=run_path, save_files=True, num_episodes=50, max_steps=50, mode="optimal")
+    build_experience_data(run_path=run_path, save_files=True, num_episodes=num_episodes, max_steps=max_steps, mode=mode)
 
 
 if __name__ == "__main__":
-    create_experience()
+    parser = argparse.ArgumentParser(description="Build experience data from a trained MiniGrid run.")
+    parser.add_argument("--run-path", required=True, help="Path to the trained run directory")
+    parser.add_argument("--num-episodes", type=int, default=50)
+    parser.add_argument("--max-steps", type=int, default=50)
+    parser.add_argument("--mode", default="optimal", help="Policy mode to use while building experience")
+    args = parser.parse_args()
+
+    create_experience(run_path=args.run_path, num_episodes=args.num_episodes, max_steps=args.max_steps, mode=args.mode)
