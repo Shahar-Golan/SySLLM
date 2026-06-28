@@ -4,10 +4,6 @@
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 & ".\venv_crafter\Scripts\Activate.ps1"
 
-## if pip.exe is broken, repair it in the active venv
-python -m ensurepip --upgrade
-python -m pip install --upgrade pip setuptools wheel
-
 ## log into Weights & Biases
 wandb login
 
@@ -37,6 +33,9 @@ python -m minigrid_local.eval --best-model-path "trained_agent_minigrid\run-2026
 
 ## build experience from a trained MiniGrid run
 python -m minigrid_local.build_experience --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v" --num-episodes 50 --max-steps 50 --mode optimal
+
+## produce a textual summary from a saved MiniGrid experience
+python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v"
 
 ## validate and install MiniGrid requirements
 Test-Path .\environments\requirements_minigrid.txt

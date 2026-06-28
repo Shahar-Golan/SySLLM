@@ -1,4 +1,5 @@
 import csv
+import argparse
 import os
 import sys
 from collections import defaultdict
@@ -10,11 +11,37 @@ import openai
 import tiktoken
 from sklearn.metrics.pairwise import cosine_similarity
 
-# Load OpenAI API key from environment variable
+def _load_openai_key_from_dotenv() -> None:
+    """Load OPENAI_API_KEY from .env if it is not already present in the process environment."""
+    if os.getenv("OPENAI_API_KEY"):
+        return
+
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    dotenv_candidates = [
+        os.path.join(os.getcwd(), ".env"),
+        os.path.join(project_root, ".env"),
+    ]
+
+    for dotenv_path in dotenv_candidates:
+        if not os.path.isfile(dotenv_path):
+            continue
+        with open(dotenv_path, "r", encoding="utf-8") as f:
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key == "OPENAI_API_KEY" and value:
+                    os.environ["OPENAI_API_KEY"] = value
+                    return
+
+
+_load_openai_key_from_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 if not OPENAI_API_KEY:
-    raise ValueError("OPENAI_API_KEY environment variable is required but not set")
-os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+    raise ValueError("OPENAI_API_KEY environment variable is required but not set (checked process env and .env)")
 CSV_HEADER = ["Prompt", "Summary", "Input tokens", "Output tokens", "Total tokens"]
 
 
@@ -499,6 +526,47 @@ def create_experience_summary() -> None:
         print(f"\nExperience Summary {i}:\n{summary}")
 
 
+def run_experience_summary(run_path: str, experience_id: str) -> None:
+    experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
+    trajectory_summaries_path = os.path.join(run_path, "experiences", experience_id, "experience_summaries.csv")
+    exp_episodes_data = read_exp_data(experience_path)
+    summary = summarize_experience(exp_episodes_data, trajectory_summaries_path)
+    print("\n" + "=" * 80)
+    print("POLICY SUMMARY")
+    print("=" * 80)
+    print(summary)
+    print("=" * 80)
+    print(f"Summary saved to: {trajectory_summaries_path}")
+
+
+def _latest_experience_id(run_path: str) -> str:
+    experiences_dir = os.path.join(run_path, "experiences")
+    if not os.path.isdir(experiences_dir):
+        raise FileNotFoundError(f"Experiences directory not found: {experiences_dir}")
+
+    candidates = [
+        name
+        for name in os.listdir(experiences_dir)
+        if os.path.isdir(os.path.join(experiences_dir, name)) and name.startswith("experience-")
+    ]
+    if not candidates:
+        raise FileNotFoundError(f"No experience directories found under: {experiences_dir}")
+
+    candidates.sort()
+    return candidates[-1]
+
+
 if __name__ == "__main__":
-    # create_experience_summary()
-    create_summary_changes_plot()
+    parser = argparse.ArgumentParser(description="Summarize MiniGrid experience trajectories.")
+    parser.add_argument("--run-path", default=None, help="Path to the trained run directory")
+    parser.add_argument("--experience-id", default=None, help="Experience folder name under run_path/experiences")
+    parser.add_argument("--plot-summary-changes", action="store_true", help="Run legacy summary change plot flow")
+    args = parser.parse_args()
+
+    if args.plot_summary_changes:
+        create_summary_changes_plot()
+    elif args.run_path:
+        experience_id = args.experience_id or _latest_experience_id(args.run_path)
+        run_experience_summary(run_path=args.run_path, experience_id=experience_id)
+    else:
+        parser.error("Provide --run-path (optionally --experience-id), or use --plot-summary-changes")
