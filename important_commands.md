@@ -34,10 +34,16 @@ python -m minigrid_local.eval --best-model-path "trained_agent_minigrid\run-2026
 ## build experience from a trained MiniGrid run
 python -m minigrid_local.build_experience --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v" --num-episodes 50 --max-steps 50 --mode optimal
 
-## produce a textual summary from a saved MiniGrid experience
+## produce a textual summary from a saved MiniGrid experience (old prompt)
 python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v"
+
+## produce a textual summary from a saved MiniGrid experience (NEW with image references and citations)
+python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v" --use-image-refs --prompt "with_images"
 
 ## validate and install MiniGrid requirements
 Test-Path .\environments\requirements_minigrid.txt
 python -m pip install -r .\environments\requirements_minigrid.txt
+
+## define multiple prompt versions for the agent
+shared\summarize.py
 

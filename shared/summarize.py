@@ -65,25 +65,32 @@ def send_gpt(trajectory_prompt: str) -> Optional[str]:
         return None
 
 
-def concatenate_experience(exp_episodes_data: DefaultDict[Any, list]) -> str:
+def concatenate_experience(exp_episodes_data: DefaultDict[Any, list], include_image_refs: bool = False) -> str:
     """
     Concatenate experience data from multiple episodes into a single formatted string.
-    :param exp_episodes_data:A default dict where keys are episode numbers and values are lists of step data
+    :param exp_episodes_data: A default dict where keys are episode numbers and values are lists of step data
                               for each episode.
+    :param include_image_refs: If True, include image file references in the output.
     :return:
     """
     episode_string = ""
     for ep_num, episode_data in exp_episodes_data.items():
         for step in episode_data:
             if step["Next Action"] == "":
+                image_ref = ""
+                if include_image_refs and "Image Filename" in step and step["Image Filename"]:
+                    image_ref = f"\nImage Reference: {step['Image Filename']}"
                 episode_string += (
-                    "Episode {}, Step {}: {} \nNext Action: {} \nCumulative Reward: {}\n "
-                    "Episode Ended\n\n".format(
-                        ep_num, step["Step"], step["Textual Observation"], "", step["Cumulative Reward"]
+                    "Episode {}, Step {}: {} \nNext Action: {} \nCumulative Reward: {}{}"
+                    "\nEpisode Ended\n\n".format(
+                        ep_num, step["Step"], step["Textual Observation"], "", step["Cumulative Reward"], image_ref
                     )
                 )
-            episode_string += "Episode {}, Step {}: {} \nNext Action: {}\n\n".format(
-                ep_num, step["Step"], step["Textual Observation"], step["Next Action"]
+            image_ref = ""
+            if include_image_refs and "Image Filename" in step and step["Image Filename"]:
+                image_ref = f"\nImage Reference: {step['Image Filename']}"
+            episode_string += "Episode {}, Step {}: {} \nNext Action: {}{}\n\n".format(
+                ep_num, step["Step"], step["Textual Observation"], step["Next Action"], image_ref
             )
     return episode_string
 
@@ -104,9 +111,11 @@ def read_exp_data(file_path: str) -> DefaultDict[Any, list]:
     return exp_episodes_data
 
 
-def create_prompt() -> str:
+def create_prompt(prompt_name: str = "default") -> str:
     """
     Creates a custom prompt with the given trajectory text.
+    :param prompt_name: Name of the prompt to use. Options: 'default', 'with_images', 'basic', etc.
+    :return: The selected prompt string.
     """
     # mission = env.mission
     custom_mission = "open the door as fast as possible"
@@ -427,21 +436,72 @@ def create_prompt() -> str:
         "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
     )
 
-    return policy_prompt_simple_crossing
+    policy_prompt_with_images = (
+        # General Instructions
+        "Generate a comprehensive summary of the RL agent's policy based on the provided episodes data. "
+        "Highlight key strategies, objectives, and patterns that emerge from these trajectories. "
+        "Tailor the summary to reflect the unique behaviors of this specific agent. Focus on:\n\n"
+        "• Recurring patterns and behaviors specific to this agent's policy\n"
+        "• Time taken to identify and interact with relevant objects\n"
+        "• Methods used to solve tasks\n\n"
+        # Environment Description
+        "Environment Description:\n\n"
+        "• Goal: Maximize cumulative reward (close to 1) by opening the door.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        f"• Agent's fixed position: {agent_position}\n"
+        "• If key at {agent_position}, the agent is carrying the key.\n"
+        "• Max episode length: 30 steps (failure to open the door if exceeded)\n\n"
+        # Interpretation Instructions
+        "Interpretation Instructions:\n\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent's received observations to understand its behavior.\n\n"
+        # Output Instructions with Image Citations
+        "Output Instructions:\n\n"
+        "• Provide a concise summary (max 300 tokens) formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent's behavior.\n"
+        "• **CRITICAL**: Whenever you describe a specific behavior, sequence of actions, or pattern "
+        "(such as the agent going in circles, interacting with an object, searching for keys, navigating to doors, etc.), "
+        "you MUST cite the 'Image Reference' paths provided in the trajectory log.\n"
+        "• Provide the image file names spanning the behavior (e.g., from the start of a circular pattern to the end, "
+        "or from when the agent first spots a key to when it picks it up).\n"
+        "• Format image citations as: 'See images: image_episode_X_step_Y.png, image_episode_X_step_Z.png'\n"
+        "• Use images as evidence for your claims about the agent's strategy and behavior patterns.\n"
+    )
+
+    # Select and return the appropriate prompt based on prompt_name
+    prompt_map = {
+        "basic": baseline_prompt,
+        "default": policy_prompt_simple_crossing,
+        "with_images": policy_prompt_with_images,
+        "v1": policy_prompt,
+        "v2": policy_prompt_2,
+        "v3": policy_prompt_3,
+        "v4": policy_prompt_4,
+        "red_blue": policy_prompt_red_blue,
+        "lava_gap": policy_prompt_lava_gap,
+        "dynamic_obstacles": policy_prompt_dynamic_obstacles,
+        "simple_crossing": policy_prompt_simple_crossing,
+        "old": policy_prompt_old,
+    }
+    
+    return prompt_map.get(prompt_name, policy_prompt_simple_crossing)
 
 
-def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_summaries_path: str) -> Optional[str]:
+def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_summaries_path: str, use_image_refs: bool = False, prompt_name: str = "default") -> Optional[str]:
     """
     Summarizes the experience data by generating a summary using GPT and writes the summary and token counts to a CSV file.
     :param exp_episodes_data: A default dict where keys are episode numbers and values are lists of dictionaries,
                               each representing the data for a step within an episode.
     :param trajectory_summaries_path: The file path where the summary and token counts will be saved.
+    :param use_image_refs: If True, include image references in the trajectory concatenation.
+    :param prompt_name: Name of the prompt to use ('default', 'with_images', etc.).
     :return:
     """
     encoding = tiktoken.encoding_for_model("gpt-4-turbo")
-    trajectory_prompt = create_prompt()
+    trajectory_prompt = create_prompt(prompt_name=prompt_name)
 
-    experience_string = concatenate_experience(exp_episodes_data)
+    experience_string = concatenate_experience(exp_episodes_data, include_image_refs=use_image_refs)
 
     experience_to_gpt = trajectory_prompt + experience_string
     token_count_input = len(encoding.encode(experience_to_gpt))
@@ -526,17 +586,19 @@ def create_experience_summary() -> None:
         print(f"\nExperience Summary {i}:\n{summary}")
 
 
-def run_experience_summary(run_path: str, experience_id: str) -> None:
+def run_experience_summary(run_path: str, experience_id: str, use_image_refs: bool = False, prompt_name: str = "default") -> None:
     experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
     trajectory_summaries_path = os.path.join(run_path, "experiences", experience_id, "experience_summaries.csv")
     exp_episodes_data = read_exp_data(experience_path)
-    summary = summarize_experience(exp_episodes_data, trajectory_summaries_path)
+    summary = summarize_experience(exp_episodes_data, trajectory_summaries_path, use_image_refs=use_image_refs, prompt_name=prompt_name)
     print("\n" + "=" * 80)
     print("POLICY SUMMARY")
     print("=" * 80)
     print(summary)
     print("=" * 80)
     print(f"Summary saved to: {trajectory_summaries_path}")
+    if use_image_refs:
+        print(f"Using prompt with image references: {prompt_name}")
 
 
 def _latest_experience_id(run_path: str) -> str:
@@ -561,12 +623,14 @@ if __name__ == "__main__":
     parser.add_argument("--run-path", default=None, help="Path to the trained run directory")
     parser.add_argument("--experience-id", default=None, help="Experience folder name under run_path/experiences")
     parser.add_argument("--plot-summary-changes", action="store_true", help="Run legacy summary change plot flow")
+    parser.add_argument("--use-image-refs", action="store_true", help="Include image references in trajectory concatenation")
+    parser.add_argument("--prompt", default="default", help="Prompt name to use. Options: basic, default, with_images, v1-v4, red_blue, lava_gap, dynamic_obstacles, simple_crossing, old")
     args = parser.parse_args()
 
     if args.plot_summary_changes:
         create_summary_changes_plot()
     elif args.run_path:
         experience_id = args.experience_id or _latest_experience_id(args.run_path)
-        run_experience_summary(run_path=args.run_path, experience_id=experience_id)
+        run_experience_summary(run_path=args.run_path, experience_id=experience_id, use_image_refs=args.use_image_refs, prompt_name=args.prompt)
     else:
         parser.error("Provide --run-path (optionally --experience-id), or use --plot-summary-changes")
