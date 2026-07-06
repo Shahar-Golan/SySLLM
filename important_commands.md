@@ -16,6 +16,9 @@ python -m crafter_local.record
 ## produce a textual summary from a saved Crafter experience
 python -m crafter_local.summarize_experience --exp-dir "experience_dir\DEFAULT\exp_260627_201515_reward_DEFAULT"
 
+## Add it to include image refrences
+--use-image-refs
+
 # minigrid
 
 ## activate the MiniGrid venv

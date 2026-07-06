@@ -30,7 +30,12 @@ except ImportError:
     load_dotenv = None
 
 from crafter_local.utils import description as crafter_description
-from crafter_local.utils.prompts import summarize_episode_prompt, summarize_summaries_prompt
+from crafter_local.utils.prompts import (
+    summarize_episode_prompt,
+    summarize_summaries_prompt,
+    summarize_episode_prompt_with_images,
+    summarize_summaries_prompt_with_images,
+)
 
 if load_dotenv is not None:
     # Load environment variables from project .env when available.
@@ -69,19 +74,28 @@ def send_gpt(trajectory_prompt: str) -> Optional[str]:
         return None
 
 
-def concatenate_experience(exp_episodes_data: DefaultDict[Any, list]) -> str:
+def concatenate_experience(exp_episodes_data: DefaultDict[Any, list], include_image_refs: bool = False) -> str:
     """
     Concatenate experience data from multiple episodes into a single formatted string.
-    :param exp_episodes_data:A default dict where keys are episode numbers and values are lists of step data
+    :param exp_episodes_data: A default dict where keys are episode numbers and values are lists of step data
                               for each episode.
+    :param include_image_refs: If True, include image file references in the output.
     :return:
     """
     episode_string = ""
     for ep_num, episode_data in exp_episodes_data.items():
         for step in episode_data:
             cumulative_reward = step.get("cumulative_reward", step.get("cummulative_reward", ""))
+            
+            image_ref = ""
+            if include_image_refs:
+                # Extract just the filename from the full path (Crafter uses "image_path")
+                if "image_path" in step and step["image_path"]:
+                    image_filename = os.path.basename(step["image_path"])
+                    image_ref = f"\nImage Reference: {image_filename}"
+            
             episode_string += (
-                "Episode {}, Step {}: {} \nNext Action: {} \nStep Reward {}, Cumulative Reward: {}\n "
+                "Episode {}, Step {}: {} \nNext Action: {} \nStep Reward {}, Cumulative Reward: {}{}\n "
                 "Episode Ended\n\n".format(
                     step["episode"],
                     step["step"],
@@ -89,6 +103,7 @@ def concatenate_experience(exp_episodes_data: DefaultDict[Any, list]) -> str:
                     step["act_text"],
                     step["reward"],
                     cumulative_reward,
+                    image_ref,
                 )
             )
     return episode_string
@@ -110,28 +125,37 @@ def read_exp_data(file_path: str) -> DefaultDict[Any, list]:
     return exp_episodes_data
 
 
-def create_summarize_episode_prompt() -> str:
+def create_summarize_episode_prompt(use_image_refs: bool = False) -> str:
     """
     Creates a custom prompt with the given trajectory text.
+    :param use_image_refs: If True, use the prompt variant with image citation rules.
     """
-    baseline_prompt = summarize_episode_prompt()
+    if use_image_refs:
+        baseline_prompt = summarize_episode_prompt_with_images()
+    else:
+        baseline_prompt = summarize_episode_prompt()
     return baseline_prompt
 
 
-def create_summary_of_summaries_prompt() -> str:
+def create_summary_of_summaries_prompt(use_image_refs: bool = False) -> str:
     """
     Creates a custom prompt with the given trajectory text.
+    :param use_image_refs: If True, use the prompt variant with image citation aggregation rules.
     """
-    baseline_prompt = summarize_summaries_prompt()
+    if use_image_refs:
+        baseline_prompt = summarize_summaries_prompt_with_images()
+    else:
+        baseline_prompt = summarize_summaries_prompt()
     return baseline_prompt
 
 
-def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_summaries_path: str) -> Optional[str]:
+def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_summaries_path: str, use_image_refs: bool = False) -> Optional[str]:
     """
     Summarizes each episode separately and then generates a final summary of all episode summaries.
     :param exp_episodes_data: A default dict where keys are episode numbers and values are lists of dictionaries,
                               each representing the data for a step within an episode.
     :param trajectory_summaries_path: The file path where the summary and token counts will be saved.
+    :param use_image_refs: If True, include image references in the trajectory concatenation.
     :return:
     """
     encoding = tiktoken.encoding_for_model("gpt-4-turbo")
@@ -139,14 +163,14 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
     crafter_info_prompt: str = crafter_description.crafter_world_info
     grid_info_prompt: str = crafter_description.grid_explanation
 
-    episode_sum_prompt: str = create_summarize_episode_prompt()
+    episode_sum_prompt: str = create_summarize_episode_prompt(use_image_refs=use_image_refs)
     print(episode_sum_prompt)
 
     episode_summaries = []
 
     # Summarize each episode separately
     for episode, steps in exp_episodes_data.items():
-        experience_string: str = concatenate_experience({episode: steps})
+        experience_string: str = concatenate_experience({episode: steps}, include_image_refs=use_image_refs)
         experience_to_gpt: str = crafter_info_prompt + grid_info_prompt + episode_sum_prompt + experience_string
         token_count_input = len(encoding.encode(experience_to_gpt))
 
@@ -185,7 +209,7 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
     combined_summary_input = "\n\n".join(
         [f"Episode {idx+1} Summary:\n{summary}" for idx, summary in enumerate(episode_summaries)]
     )
-    sum_sums_prompt = create_summary_of_summaries_prompt()
+    sum_sums_prompt = create_summary_of_summaries_prompt(use_image_refs=use_image_refs)
     sum_sums_to_gpt = crafter_info_prompt + sum_sums_prompt + combined_summary_input
     token_count_input = len(encoding.encode(sum_sums_to_gpt))
     final_summary = send_gpt(sum_sums_to_gpt)
@@ -220,6 +244,17 @@ def create_experience_summary() -> None:
         default=None,
         help="Path to an experience directory containing experience_steps.csv",
     )
+    parser.add_argument(
+        "--use-image-refs",
+        action="store_true",
+        help="Include image references in trajectory concatenation",
+    )
+    parser.add_argument(
+        "--prompt",
+        type=str,
+        default="default",
+        help="Prompt name to use (currently not implemented for Crafter - reserved for future use)",
+    )
     args = parser.parse_args()
 
     if args.exp_dir:
@@ -240,8 +275,10 @@ def create_experience_summary() -> None:
         raise FileNotFoundError(f"Experience CSV not found: {exp_path}")
 
     exp_episodes_data = read_exp_data(exp_path)
-    summary = summarize_experience(exp_episodes_data, summaries_path)
+    summary = summarize_experience(exp_episodes_data, summaries_path, use_image_refs=args.use_image_refs)
     print(f"\nExperience Summary:\n{summary}")
+    if args.use_image_refs:
+        print(f"Using image references: True")
 
 
 if __name__ == "__main__":
