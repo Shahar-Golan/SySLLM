@@ -444,29 +444,37 @@ def create_prompt(prompt_name: str = "default") -> str:
         "• Recurring patterns and behaviors specific to this agent's policy\n"
         "• Time taken to identify and interact with relevant objects\n"
         "• Methods used to solve tasks\n\n"
+        
         # Environment Description
         "Environment Description:\n\n"
         "• Goal: Maximize cumulative reward (close to 1) by opening the door.\n"
         "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
         f"• Agent's fixed position: {agent_position}\n"
-        "• If key at {agent_position}, the agent is carrying the key.\n"
+        f"• If key at {agent_position}, the agent is carrying the key.\n"
         "• Max episode length: 30 steps (failure to open the door if exceeded)\n\n"
+        
         # Interpretation Instructions
         "Interpretation Instructions:\n\n"
         "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
         "performance.\n"
         "• Follow the agent's received observations to understand its behavior.\n\n"
+        
         # Output Instructions with Image Citations
         "Output Instructions:\n\n"
         "• Provide a concise summary (max 300 tokens) formatted for easy understanding by non-technical individuals.\n"
-        "• Avoid general or trivial statements; focus on specific insights from the agent's behavior.\n"
-        "• **CRITICAL**: Whenever you describe a specific behavior, sequence of actions, or pattern "
-        "(such as the agent going in circles, interacting with an object, searching for keys, navigating to doors, etc.), "
-        "you MUST cite the 'Image Reference' paths provided in the trajectory log.\n"
-        "• Provide the image file names spanning the behavior (e.g., from the start of a circular pattern to the end, "
-        "or from when the agent first spots a key to when it picks it up).\n"
-        "• Format image citations as: 'See images: image_episode_X_step_Y.png, image_episode_X_step_Z.png'\n"
-        "• Use images as evidence for your claims about the agent's strategy and behavior patterns.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent's behavior.\n\n"
+        
+        "Image Citation Rules:\n"
+        "• **CRITICAL**: Whenever you describe a specific behavior, sequence of actions, or pattern, you MUST cite the 'Image Reference' paths provided in the trajectory log.\n"
+        "• **PATTERN PROOF RULE**: To prove a behavior is a recurring pattern, you must cite at least TWO separate instances (chunks) from DIFFERENT episodes.\n"
+        "• **SPECIFICITY RULE**: Do NOT cite entire episodes. Each instance chunk must be a narrow, specific moment limited to exactly 2 to 5 images.\n"
+        "• Do NOT use standard text citations like '(e.g., Episode 1, Steps 1-3)'. Only use the exact image filenames.\n\n"
+        
+        "**CITATION EXAMPLES (CRITICAL):**\n"
+        "**BAD OUTPUT (Too broad, cites whole episode, or only uses one episode):**\n"
+        "\"The agent turns to avoid walls (See images: image_episode_1_step_1.png to image_episode_1_step_18.png).\"\n\n"
+        "**GOOD OUTPUT (Highly specific micro-behaviors across multiple episodes):**\n"
+        "\"The agent consistently turns left to avoid a grey wall directly in front of it (See images: image_episode_5_step_3.png to image_episode_5_step_5.png, and image_episode_12_step_8.png to image_episode_12_step_10.png).\"\n"
     )
 
     # Select and return the appropriate prompt based on prompt_name
