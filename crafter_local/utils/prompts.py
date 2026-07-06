@@ -136,24 +136,24 @@ Calculate and report:
 
 ### [Image Citation Rules]
 - Whenever you describe a specific behavior, sequence of actions, or interaction, you MUST cite the 'Image Reference' filenames provided in the step logs.
-- **CHUNK SIZE RULE**: You MUST cite a continuous sequence of images for EACH behavior instance. The sequence must be strictly greater than 1 image (e.g., 'image_1.png to image_8.png'). Let the length of the sequence naturally match the behavior, but do NOT cite just a single isolated image, and do NOT cite the entire episode length.
+- **CHUNK SIZE RULE**: You MUST cite a continuous sequence of images for EACH behavior instance. The sequence must be strictly greater than 1 image (e.g., 'ep_1_step_12.png to ep_1_step_19.png'). Let the length of the sequence naturally match the behavior, but do NOT cite just a single isolated image, and do NOT cite the entire episode length.
+- **UNIQUE CITATION RULE**: Do NOT recycle the exact same image sequence multiple times across different sections. If you cite a specific combat encounter in the Timeline, do not reuse those exact frames in the Patterns section. Synthesize your points so each cited interval is used only once to avoid redundancy.
 - Do NOT use standard text citations like '(e.g., Steps 10-15)'. Only use the exact image filenames.
 - Format your citations exactly like this: (See images: <filename> to <filename>).
 
 **CITATION EXAMPLES:**
 **BAD OUTPUT (Too broad, text-only, or single image):**
-"The agent collected wood (Steps 10-40)." OR "The agent collected wood (See images: image_episode_1_step_10.png)."
+"The agent collected wood (Steps 10-40)." OR "The agent collected wood (See images: ep_1_step_10.png)."
 **GOOD OUTPUT (Specific behavior with a valid image sequence):**
 "The agent approaches a tree and chops wood (See images: ep_1_step_12.png to ep_1_step_19.png)."
 
 ### [Output Format]
-1. Begin with an "Episode Statistics" section summarizing key metrics
-2. Provide a "Behavioral Timeline" showing the progression of major events
-3. Include a "Behavioral Patterns" section highlighting recurring behaviors and tendencies with image citations
-4. Conclude with "Notable Observations" about unique or interesting behaviors with image citations
+1. Begin with an "Episode Statistics" section summarizing key metrics (Raw statistics do not require image citations).
+2. Provide a "Behavioral Timeline" showing the progression of major events. **EVERY event described here MUST include a unique image citation.**
+3. Include a "Behavioral Patterns" section highlighting recurring behaviors and tendencies. **EVERY pattern MUST include a unique image citation.**
+4. Conclude with "Notable Observations" about unique or interesting behaviors. **EVERY observation MUST include a unique image citation.**
 
 Use specific step references, image citations, and quantitative metrics where possible. Focus on observable patterns in the data without making assumptions about the agent's underlying design or purpose.
-
 """
     return summarization_prompt_episode
 
@@ -199,6 +199,7 @@ Systematically evaluate these key dimensions:
 - The episode summary you are analyzing already contains image citations (formatted as 'See images: X to Y'). You MUST preserve and aggregate these specific image filenames when describing overall patterns.
 - **PATTERN PROOF RULE**: To prove a behavior is a true recurring pattern, EVERY paragraph and behavioral claim MUST cite multiple separate instances (image chunks) extracted directly from the provided summary to demonstrate that the behavior repeats within the episode.
 - **SPECIFICITY RULE**: Maintain the variable image chunk sizes from the source summary. Ensure each chunk is greater than 1 image. Do NOT span across the entire episode.
+- **UNIQUE CITATION RULE**: Do NOT repeat the exact same image chunk across multiple sections of your response. Group your insights so that a cited sequence is used exactly once to make its strongest point, rather than padding the text with repeated identical citations.
 - Do NOT make up new image names. Only extract the exact filenames provided in the source text summary.
 
 **CITATION EXAMPLES:**
@@ -208,13 +209,13 @@ Systematically evaluate these key dimensions:
 "The agent consistently eats plants when health is low (See images: ep_1_step_45.png to ep_1_step_52.png, and ep_1_step_120.png to ep_1_step_128.png)."
 
 ### [Output Structure]
-1. Begin with a "Behavioral Profile" summarizing the agent's most consistent traits with image evidence
-2. Include a "Statistical Analysis" section with quantitative breakdowns of action patterns and image citations
-3. Provide a "Decision Pattern Analysis" detailing how the agent makes choices with image-based examples
-4. Add an "Achievement Analysis" showing typical patterns in achievement progression with citations
-5. Conclude with "Behavioral Consistency Assessment" that evaluates how predictable the agent is
+1. Begin with a "Behavioral Profile" summarizing the agent's most consistent traits. **MUST include image evidence.**
+2. Include a "Statistical Analysis" section with quantitative breakdowns of action patterns. (Raw stats do not require image citations).
+3. Provide a "Decision Pattern Analysis" detailing how the agent makes choices. **EVERY choice described MUST include image-based examples.**
+4. Add an "Achievement Analysis" showing typical patterns in achievement progression. **MUST include citations.**
+5. Conclude with "Behavioral Consistency Assessment" that evaluates how predictable the agent is.
 
-Give the agent a label based on its observed behavior (e.g., "Resource Gatherer," "Combat Specialist", "Survival Expert") and justify your choice with image citations.
+Give the agent a label based on its observed behavior (e.g., "Resource Gatherer") and justify your choice with unique image citations.
 Your analysis should be based entirely on observable patterns with proper image evidence. If the agent shows highly inconsistent behavior, explicitly detail this with supporting evidence and citations. Focus on describing *what* the agent does consistently, rather than speculating on *why* it might be programmed to do so.
 """
     return summarization_prompt
