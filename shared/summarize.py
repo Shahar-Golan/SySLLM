@@ -465,16 +465,16 @@ def create_prompt(prompt_name: str = "default") -> str:
         "• Avoid general or trivial statements; focus on specific insights from the agent's behavior.\n\n"
         
         "Image Citation Rules:\n"
-        "• **CRITICAL**: Whenever you describe a specific behavior, sequence of actions, or pattern, you MUST cite the 'Image Reference' paths provided in the trajectory log.\n"
-        "• **PATTERN PROOF RULE**: To prove a behavior is a recurring pattern, you must cite at least TWO separate instances (chunks) from DIFFERENT episodes.\n"
+        "• **CRITICAL**: Whenever you describe a specific behavior, sequence of actions, or pattern, you MUST cite the 'Image Reference' paths provided in the trajectory log.\n\n"
+        "• **PATTERN PROOF RULE (CRITICAL)**: To prove a behavior is a true recurring pattern, EVERY paragraph and behavioral claim MUST cite at least THREE to FOUR separate instances (chunks) from DIFFERENT episodes.\n"
         "• **SPECIFICITY RULE**: Do NOT cite entire episodes. Each instance chunk must be a narrow, specific moment limited to exactly 2 to 5 images.\n"
         "• Do NOT use standard text citations like '(e.g., Episode 1, Steps 1-3)'. Only use the exact image filenames.\n\n"
         
         "**CITATION EXAMPLES (CRITICAL):**\n"
-        "**BAD OUTPUT (Too broad, cites whole episode, or only uses one episode):**\n"
+        "**BAD OUTPUT (Too broad, cites whole episode, or only uses one or two episodes):**\n"
         "\"The agent turns to avoid walls (See images: image_episode_1_step_1.png to image_episode_1_step_18.png).\"\n\n"
-        "**GOOD OUTPUT (Highly specific micro-behaviors across multiple episodes):**\n"
-        "\"The agent consistently turns left to avoid a grey wall directly in front of it (See images: image_episode_5_step_3.png to image_episode_5_step_5.png, and image_episode_12_step_8.png to image_episode_12_step_10.png).\"\n"
+        "**GOOD OUTPUT (Highly specific micro-behaviors proven across 3 to 4 different episodes):**\n"
+        "\"The agent consistently turns left to avoid a grey wall directly in front of it (See images: image_episode_5_step_3.png to image_episode_5_step_5.png, image_episode_12_step_8.png to image_episode_12_step_10.png, image_episode_22_step_2.png to image_episode_22_step_4.png, and image_episode_41_step_12.png to image_episode_41_step_14.png).\"\n"
     )
 
     # Select and return the appropriate prompt based on prompt_name
