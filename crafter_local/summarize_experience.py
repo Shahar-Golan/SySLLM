@@ -62,11 +62,11 @@ def send_gpt(trajectory_prompt: str) -> Optional[str]:
     try:
         client = openai.OpenAI()
         completion = client.chat.completions.create(
-            model="gpt-4-turbo",
+            model="gpt-5",
             messages=[
                 {"role": "user", "content": trajectory_prompt},
             ],
-            temperature=0.2,
+            # temperature=0.2,
         )
         return completion.choices[0].message.content
     except Exception as e:

@@ -141,12 +141,6 @@ Calculate and report:
 - Do NOT use standard text citations like '(e.g., Steps 10-15)'. Only use the exact image filenames.
 - Format your citations exactly like this: (See images: <filename> to <filename>).
 
-**CITATION EXAMPLES:**
-**BAD OUTPUT (Too broad, text-only, or single image):**
-"The agent collected wood (Steps 10-40)." OR "The agent collected wood (See images: ep_1_step_10.png)."
-**GOOD OUTPUT (Specific behavior with a valid image sequence):**
-"The agent approaches a tree and chops wood (See images: ep_1_step_12.png to ep_1_step_19.png)."
-
 ### [Output Format]
 1. Begin with an "Episode Statistics" section summarizing key metrics (Raw statistics do not require image citations).
 2. Provide a "Behavioral Timeline" showing the progression of major events. **EVERY event described here MUST include a unique image citation.**
