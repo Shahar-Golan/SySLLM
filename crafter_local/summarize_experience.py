@@ -65,7 +65,7 @@ def send_gpt(trajectory_prompt: str) -> Optional[str]:
             model="gpt-5",
             messages=[
                 {"role": "user", "content": trajectory_prompt},
-            ],
+            ]
             # temperature=0.2,
         )
         return completion.choices[0].message.content

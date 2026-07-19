@@ -34,14 +34,21 @@ python -m minigrid_local.train
 ## run the trained MiniGrid agent on the saved environment
 python -m minigrid_local.eval --best-model-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v\best_model" --num-episodes 500 --max-steps 70
 
+## where the MiniGrid eval output goes
+This command prints episode rewards and aggregate metrics to the terminal only.
+It does not create a new `experiences` folder. If you pass `--record-agent`, videos are saved under `trained_agent_minigrid\run-...\eval_videos`.
+
 ## build experience from a trained MiniGrid run
 python -m minigrid_local.build_experience --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v" --num-episodes 50 --max-steps 50 --mode optimal
 
-## produce a textual summary from a saved MiniGrid experience (old prompt)
+## where the MiniGrid experience logs go
+Build experience writes the CSV and PNG frames under `trained_agent_minigrid\run-...\experiences\experience-<timestamp>-ep_<num>-mode_<mode>\`.
+
+## produce a textual summary from a saved MiniGrid experience
 python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v"
 
-## produce a textual summary from a saved MiniGrid experience (NEW with image references and citations)
-python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v" --use-image-refs --prompt "with_images"
+## produce a textual summary from a specific MiniGrid CSV
+python -m shared.summarize --experience-csv-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v\experiences\experience-20260719_115939-ep_50-mode_optimal\experience_steps.csv"
 
 ## validate and install MiniGrid requirements
 Test-Path .\environments\requirements_minigrid.txt

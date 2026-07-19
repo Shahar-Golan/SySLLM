@@ -3,6 +3,7 @@ import argparse
 import os
 import sys
 from collections import defaultdict
+from pathlib import Path
 from typing import Any, DefaultDict, Optional
 
 import matplotlib.pyplot as plt
@@ -76,23 +77,40 @@ def concatenate_experience(exp_episodes_data: DefaultDict[Any, list], include_im
     episode_string = ""
     for ep_num, episode_data in exp_episodes_data.items():
         for step in episode_data:
+            image_filename = normalize_image_filename(step.get("Image Filename", ""))
             if step["Next Action"] == "":
                 image_ref = ""
                 if include_image_refs and "Image Filename" in step and step["Image Filename"]:
                     image_ref = f"\nImage Reference: {step['Image Filename']}"
                 episode_string += (
-                    "Episode {}, Step {}: {} \nNext Action: {} \nCumulative Reward: {}{}"
-                    "\nEpisode Ended\n\n".format(
-                        ep_num, step["Step"], step["Textual Observation"], "", step["Cumulative Reward"], image_ref
+                    "Episode {}, Step {}: {} \nNext Action: {} \nImage Filename: {} \nCumulative Reward: {}\n "
+                    "Episode Ended\n\n".format(
+                        ep_num,
+                        step["Step"],
+                        step["Textual Observation"],
+                        "",
+                        image_filename,
+                        step["Cumulative Reward"],
                     )
                 )
-            image_ref = ""
-            if include_image_refs and "Image Filename" in step and step["Image Filename"]:
-                image_ref = f"\nImage Reference: {step['Image Filename']}"
-            episode_string += "Episode {}, Step {}: {} \nNext Action: {}{}\n\n".format(
-                ep_num, step["Step"], step["Textual Observation"], step["Next Action"], image_ref
+            episode_string += "Episode {}, Step {}: {} \nNext Action: {} \nImage Filename: {}\n\n".format(
+                ep_num,
+                step["Step"],
+                step["Textual Observation"],
+                step["Next Action"],
+                image_filename,
             )
     return episode_string
+
+
+def normalize_image_filename(image_filename: Any) -> str:
+    """
+    Reduce an image reference to its final path component for prompt input.
+    """
+    if image_filename in (None, "", "None"):
+        return ""
+
+    return Path(str(image_filename)).name
 
 
 # Read the CSV file and organize data by episodes
@@ -413,6 +431,8 @@ def create_prompt(prompt_name: str = "default") -> str:
         "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
         "it may not see the entire grid but only a part of it.\n"
         "• Analyze whether the agent has a pattern in the way it is turning.\n"
+        "• When image filenames are available, treat them as frame references and use them together with the textual "
+        "observations to infer what the agent can see at each step.\n"
         # Environment Description
         "\nEnvironment Description:\n"
         "• Goal: Maximize cumulative reward (close to 1). get to the green goal square without colliding with any obstacle.\n"
@@ -529,6 +549,28 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
     return summary
 
 
+def summarize_experience_csv(experience_csv_path: str, trajectory_summaries_path: Optional[str] = None) -> Optional[str]:
+    """
+    Summarize a single experience CSV file.
+    :param experience_csv_path: Path to experience_steps.csv.
+    :param trajectory_summaries_path: Optional output path for experience_summaries.csv.
+    :return:
+    """
+    if trajectory_summaries_path is None:
+        experience_dir = os.path.dirname(experience_csv_path)
+        trajectory_summaries_path = os.path.join(experience_dir, "experience_summaries.csv")
+
+    exp_episodes_data = read_exp_data(experience_csv_path)
+    summary = summarize_experience(exp_episodes_data, trajectory_summaries_path)
+    print("\n" + "=" * 80)
+    print("POLICY SUMMARY")
+    print("=" * 80)
+    print(summary)
+    print("=" * 80)
+    print(f"Summary saved to: {trajectory_summaries_path}")
+    return summary
+
+
 def get_embedding(text: str, model: str = "text-embedding-3-small") -> list:
     """
     Generate an embedding for the given text using OpenAI API.
@@ -583,30 +625,13 @@ def create_summary_changes_plot() -> None:
         plot_summary_evolution(episodes, similarities)
 
 
-def create_experience_summary() -> None:
-    run_path = "wandb_models_logs/MiniGrid-SimpleCrossingS11N5-v0/run-20241201_083408-0mz1028h-valiant-fire-3"
-    experience_id = "experience-20241201_203246-ep_50-mode_optimal"
-    experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
-    trajectory_summaries_path = os.path.join(run_path, "experiences", experience_id, "experience_summaries.csv")
-    exp_episodes_data = read_exp_data(experience_path)
-    for i in range(1):
-        summary = summarize_experience(exp_episodes_data, trajectory_summaries_path)
-        print(f"\nExperience Summary {i}:\n{summary}")
+def create_experience_summary(experience_csv_path: str) -> None:
+    summarize_experience_csv(experience_csv_path)
 
 
-def run_experience_summary(run_path: str, experience_id: str, use_image_refs: bool = False, prompt_name: str = "default") -> None:
+def run_experience_summary(run_path: str, experience_id: str) -> None:
     experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
-    trajectory_summaries_path = os.path.join(run_path, "experiences", experience_id, "experience_summaries.csv")
-    exp_episodes_data = read_exp_data(experience_path)
-    summary = summarize_experience(exp_episodes_data, trajectory_summaries_path, use_image_refs=use_image_refs, prompt_name=prompt_name)
-    print("\n" + "=" * 80)
-    print("POLICY SUMMARY")
-    print("=" * 80)
-    print(summary)
-    print("=" * 80)
-    print(f"Summary saved to: {trajectory_summaries_path}")
-    if use_image_refs:
-        print(f"Using prompt with image references: {prompt_name}")
+    summarize_experience_csv(experience_path)
 
 
 def _latest_experience_id(run_path: str) -> str:
@@ -628,6 +653,7 @@ def _latest_experience_id(run_path: str) -> str:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Summarize MiniGrid experience trajectories.")
+    parser.add_argument("--experience-csv-path", default=None, help="Path to experience_steps.csv")
     parser.add_argument("--run-path", default=None, help="Path to the trained run directory")
     parser.add_argument("--experience-id", default=None, help="Experience folder name under run_path/experiences")
     parser.add_argument("--plot-summary-changes", action="store_true", help="Run legacy summary change plot flow")
@@ -637,8 +663,10 @@ if __name__ == "__main__":
 
     if args.plot_summary_changes:
         create_summary_changes_plot()
+    elif args.experience_csv_path:
+        summarize_experience_csv(args.experience_csv_path)
     elif args.run_path:
         experience_id = args.experience_id or _latest_experience_id(args.run_path)
         run_experience_summary(run_path=args.run_path, experience_id=experience_id, use_image_refs=args.use_image_refs, prompt_name=args.prompt)
     else:
-        parser.error("Provide --run-path (optionally --experience-id), or use --plot-summary-changes")
+        parser.error("Provide --experience-csv-path, or --run-path (optionally --experience-id), or use --plot-summary-changes")
