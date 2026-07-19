@@ -47,8 +47,14 @@ Build experience writes the CSV and PNG frames under `trained_agent_minigrid\run
 ## produce a textual summary from a saved MiniGrid experience
 python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v"
 
+## produce a MiniGrid summary with image chunk references in the response
+python -m shared.summarize --run-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v" --use-image-refs
+
 ## produce a textual summary from a specific MiniGrid CSV
 python -m shared.summarize --experience-csv-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v\experiences\experience-20260719_115939-ep_50-mode_optimal\experience_steps.csv"
+
+## produce a MiniGrid CSV summary with image chunk references in the response
+python -m shared.summarize --experience-csv-path "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v\experiences\experience-20260719_115939-ep_50-mode_optimal\experience_steps.csv" --use-image-refs
 
 ## validate and install MiniGrid requirements
 Test-Path .\environments\requirements_minigrid.txt

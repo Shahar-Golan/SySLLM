@@ -129,6 +129,74 @@ def read_exp_data(file_path: str) -> DefaultDict[Any, list]:
     return exp_episodes_data
 
 
+def summarize_episode_prompt() -> str:
+    return (
+        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
+        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
+        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
+        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
+        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
+        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
+        "• Methods used to solve tasks and handle obstacles.\n"
+        "• Comparison of agent's performance across different episodes.\n"
+        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
+        "• Analysis of navigation strategies and adaptations to the environment.\n"
+        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
+        "distribution of the agent's actions during the episodes.\n"
+        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
+        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
+        "it may not see the entire grid but only a part of it.\n"
+        "• Analyze whether the agent has a pattern in the way it is turning.\n"
+        "• When image filenames are available, treat them as frame references and use them together with the textual "
+        "observations to infer what the agent can see at each step.\n"
+        "\nEnvironment Description:\n"
+        "• Goal: Maximize cumulative reward (close to 1). get to the green goal square without colliding with any obstacle.\n"
+        "• Obstcles are blue balls that are moving, a large penalty is subtracted if the agent collides with an obstacle and the episode finishes.\n"
+        "• Walls are fixed and form the boundaries of the grid.\n"
+        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
+        "• Max episode length: 50 steps\n"
+        "\nInterpretation Instructions:\n"
+        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
+        "performance.\n"
+        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
+        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
+        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
+        "\nOutput Instructions:\n"
+        "• Provide a concise summary focused on specific behaviors and actions of the agent."
+        " Formatted for easy understanding by non-technical individuals.\n"
+        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
+        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
+    )
+
+
+def summarize_episode_prompt_with_images() -> str:
+    return (
+        summarize_episode_prompt()
+        + "\nImage Citation Rules:\n"
+        + "• Whenever you describe a specific behavior, navigation choice, or interaction, you MUST cite the 'Image Filename' values from the trajectory log.\n"
+        + "• CHUNK SIZE RULE: Every citation must be a continuous image range longer than one frame, for example 'image_episode_3_step_11.png to image_episode_3_step_14.png'. Do not cite a single frame and do not cite an entire episode.\n"
+        + "• MULTI-EPISODE EVIDENCE RULE: Because the trajectory contains many episodes, every recurring behavior claim must be supported by multiple separate image chunks taken from different episodes, not just one local example.\n"
+        + "• MINIMUM QUANTITY RULE: For each recurring behavior or strategy you mention, cite more than 3 distinct image chunks from more than 3 different episodes. Treat 4 different episodes as the minimum acceptable evidence for a recurring pattern.\n"
+        + "• TARGET QUANTITY RULE: When the behavior appears broadly across the 50-episode input, prefer 6 to 10 distinct cited chunks from 6 to 10 different episodes. For major conclusions, push toward the high end of that range whenever the evidence exists.\n"
+        + "• COVERAGE RULE: Spread your citations across the dataset. Do not concentrate all evidence in the first few episodes when the same behavior appears later as well.\n"
+        + "• UNIQUE CITATION RULE: Do not reuse the exact same image range across different sections of the summary. Each cited chunk should support one strongest claim.\n"
+        + "• Do not cite steps by number alone. Use only the exact image filenames that appear in the trajectory.\n"
+        + "• Format citations exactly like this: (See images: <filename> to <filename>).\n"
+        + "\nOutput Structure Addendum:\n"
+        + "• Every concrete behavioral claim must include a unique image citation. Raw aggregate statistics can remain uncited.\n"
+        + "• When describing recurring patterns, support them with multiple distinct cited chunks from different episodes rather than one broad citation. Do not stop at 3 examples when more evidence is available.\n"
+    )
+
+
+def create_summarize_episode_prompt(use_image_refs: bool = False, prompt_name: str = "default") -> str:
+    if prompt_name in {"default", "simple_crossing", "with_images"}:
+        if use_image_refs or prompt_name == "with_images":
+            return summarize_episode_prompt_with_images()
+        return summarize_episode_prompt()
+
+    return create_prompt(prompt_name=prompt_name)
+
+
 def create_prompt(prompt_name: str = "default") -> str:
     """
     Creates a custom prompt with the given trajectory text.
@@ -413,89 +481,9 @@ def create_prompt(prompt_name: str = "default") -> str:
         "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
     )
 
-    policy_prompt_simple_crossing = (
-        # General Instructions
-        "Generate a focused summary of the RL agent’s policy based on the provided episodes data. "
-        "Highlight key behaviors, decision-making processes, and patterns specific to this agent. "
-        "Tailor the summary to reflect unique strategies and actions observed. \nFocus on:\n"
-        "• Recurring patterns and behaviors specific to this agent’s policy.\n"
-        "• Detailed analysis of decision-making processes and responses to different stimuli.\n"
-        "• Efficiency in identifying and interacting with relevant objects (e.g., keys, doors).\n"
-        "• Methods used to solve tasks and handle obstacles.\n"
-        "• Comparison of agent's performance across different episodes.\n"
-        "• Quantitative metrics (e.g., number of steps, success rates) to evaluate efficiency.\n"
-        "• Analysis of navigation strategies and adaptations to the environment.\n"
-        "• Provide insights on the variability and randomness of the agent’s actions and decisions. Look at the "
-        "distribution of the agent's actions during the episodes.\n"
-        "• Describe any notable fluctuations or inconsistencies in behavior across episodes.\n"
-        "• Figure out what is the agent's field of vision and its Influence on its decisions and actions, considering "
-        "it may not see the entire grid but only a part of it.\n"
-        "• Analyze whether the agent has a pattern in the way it is turning.\n"
-        "• When image filenames are available, treat them as frame references and use them together with the textual "
-        "observations to infer what the agent can see at each step.\n"
-        # Environment Description
-        "\nEnvironment Description:\n"
-        "• Goal: Maximize cumulative reward (close to 1). get to the green goal square without colliding with any obstacle.\n"
-        # "• The environment is static, with only the agent moving within it."
-        "• Obstcles are blue balls that are moving, a large penalty is subtracted if the agent collides with an obstacle and the episode finishes.\n"
-        "• Walls are fixed and form the boundaries of the grid.\n"
-        "• Possible agent's actions: move forward, turn left, turn right, pick up, toggle, drop.\n"
-        "• Max episode length: 50 steps\n"
-        # Interpretation Instructions
-        "\nInterpretation Instructions:\n"
-        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
-        "performance.\n"
-        "• Follow the agent’s received observations to understand its behavior and decision-making process.\n"
-        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
-        "• Descriptions are from the perspective of the agent, with the number of tiles indicating the distance.\n\n"
-        # Output Instructions
-        "\nOutput Instructions:\n"
-        "• Provide a concise summary focused on specific behaviors and actions of the agent."
-        " Formatted for easy understanding by non-technical individuals.\n"
-        "• Avoid general or trivial statements; focus on specific insights from the agent’s behavior.\n"
-        "• Include quantitative metrics and comparisons to provide a clear understanding of performance.\n"
-    )
+    policy_prompt_simple_crossing = summarize_episode_prompt()
 
-    policy_prompt_with_images = (
-        # General Instructions
-        "Generate a comprehensive summary of the RL agent's policy based on the provided episodes data. "
-        "Highlight key strategies, objectives, and patterns that emerge from these trajectories. "
-        "Tailor the summary to reflect the unique behaviors of this specific agent. Focus on:\n\n"
-        "• Recurring patterns and behaviors specific to this agent's policy\n"
-        "• Time taken to identify and interact with relevant objects\n"
-        "• Methods used to solve tasks\n\n"
-        
-        # Environment Description
-        "Environment Description:\n\n"
-        "• Goal: Maximize cumulative reward (close to 1) by opening the door.\n"
-        "• Performance metrics: Number of steps to open the door, cumulative reward.\n"
-        f"• Agent's fixed position: {agent_position}\n"
-        f"• If key at {agent_position}, the agent is carrying the key.\n"
-        "• Max episode length: 30 steps (failure to open the door if exceeded)\n\n"
-        
-        # Interpretation Instructions
-        "Interpretation Instructions:\n\n"
-        "• If the next action is blank, the episode ended successfully. Use the cumulative reward to analyze "
-        "performance.\n"
-        "• Follow the agent's received observations to understand its behavior.\n\n"
-        
-        # Output Instructions with Image Citations
-        "Output Instructions:\n\n"
-        "• Provide a concise summary (max 300 tokens) formatted for easy understanding by non-technical individuals.\n"
-        "• Avoid general or trivial statements; focus on specific insights from the agent's behavior.\n\n"
-        
-        "Image Citation Rules:\n"
-        "• **CRITICAL**: Whenever you describe a specific behavior, sequence of actions, or pattern, you MUST cite the 'Image Reference' paths provided in the trajectory log.\n\n"
-        "• **PATTERN PROOF RULE (CRITICAL)**: To prove a behavior is a true recurring pattern, EVERY paragraph and behavioral claim MUST cite at least THREE to FOUR separate instances (chunks) from DIFFERENT episodes.\n"
-        "• **SPECIFICITY RULE**: Do NOT cite entire episodes. Each instance chunk must be a narrow, specific moment limited to exactly 2 to 5 images.\n"
-        "• Do NOT use standard text citations like '(e.g., Episode 1, Steps 1-3)'. Only use the exact image filenames.\n\n"
-        
-        "**CITATION EXAMPLES (CRITICAL):**\n"
-        "**BAD OUTPUT (Too broad, cites whole episode, or only uses one or two episodes):**\n"
-        "\"The agent turns to avoid walls (See images: image_episode_1_step_1.png to image_episode_1_step_18.png).\"\n\n"
-        "**GOOD OUTPUT (Highly specific micro-behaviors proven across 3 to 4 different episodes):**\n"
-        "\"The agent consistently turns left to avoid a grey wall directly in front of it (See images: image_episode_5_step_3.png to image_episode_5_step_5.png, image_episode_12_step_8.png to image_episode_12_step_10.png, image_episode_22_step_2.png to image_episode_22_step_4.png, and image_episode_41_step_12.png to image_episode_41_step_14.png).\"\n"
-    )
+    policy_prompt_with_images = summarize_episode_prompt_with_images()
 
     # Select and return the appropriate prompt based on prompt_name
     prompt_map = {
@@ -527,7 +515,7 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
     :return:
     """
     encoding = tiktoken.encoding_for_model("gpt-4-turbo")
-    trajectory_prompt = create_prompt(prompt_name=prompt_name)
+    trajectory_prompt = create_summarize_episode_prompt(use_image_refs=use_image_refs, prompt_name=prompt_name)
 
     experience_string = concatenate_experience(exp_episodes_data, include_image_refs=use_image_refs)
 
@@ -549,7 +537,12 @@ def summarize_experience(exp_episodes_data: DefaultDict[Any, list], trajectory_s
     return summary
 
 
-def summarize_experience_csv(experience_csv_path: str, trajectory_summaries_path: Optional[str] = None) -> Optional[str]:
+def summarize_experience_csv(
+    experience_csv_path: str,
+    trajectory_summaries_path: Optional[str] = None,
+    use_image_refs: bool = False,
+    prompt_name: str = "default",
+) -> Optional[str]:
     """
     Summarize a single experience CSV file.
     :param experience_csv_path: Path to experience_steps.csv.
@@ -561,7 +554,12 @@ def summarize_experience_csv(experience_csv_path: str, trajectory_summaries_path
         trajectory_summaries_path = os.path.join(experience_dir, "experience_summaries.csv")
 
     exp_episodes_data = read_exp_data(experience_csv_path)
-    summary = summarize_experience(exp_episodes_data, trajectory_summaries_path)
+    summary = summarize_experience(
+        exp_episodes_data,
+        trajectory_summaries_path,
+        use_image_refs=use_image_refs,
+        prompt_name=prompt_name,
+    )
     print("\n" + "=" * 80)
     print("POLICY SUMMARY")
     print("=" * 80)
@@ -625,13 +623,30 @@ def create_summary_changes_plot() -> None:
         plot_summary_evolution(episodes, similarities)
 
 
-def create_experience_summary(experience_csv_path: str) -> None:
-    summarize_experience_csv(experience_csv_path)
+def create_experience_summary(
+    experience_csv_path: str,
+    use_image_refs: bool = False,
+    prompt_name: str = "default",
+) -> None:
+    summarize_experience_csv(
+        experience_csv_path,
+        use_image_refs=use_image_refs,
+        prompt_name=prompt_name,
+    )
 
 
-def run_experience_summary(run_path: str, experience_id: str) -> None:
+def run_experience_summary(
+    run_path: str,
+    experience_id: str,
+    use_image_refs: bool = False,
+    prompt_name: str = "default",
+) -> None:
     experience_path = os.path.join(run_path, "experiences", experience_id, "experience_steps.csv")
-    summarize_experience_csv(experience_path)
+    summarize_experience_csv(
+        experience_path,
+        use_image_refs=use_image_refs,
+        prompt_name=prompt_name,
+    )
 
 
 def _latest_experience_id(run_path: str) -> str:
@@ -657,14 +672,18 @@ if __name__ == "__main__":
     parser.add_argument("--run-path", default=None, help="Path to the trained run directory")
     parser.add_argument("--experience-id", default=None, help="Experience folder name under run_path/experiences")
     parser.add_argument("--plot-summary-changes", action="store_true", help="Run legacy summary change plot flow")
-    parser.add_argument("--use-image-refs", action="store_true", help="Include image references in trajectory concatenation")
+    parser.add_argument("--use-image-refs", action="store_true", help="Include image references in the trajectory and require image chunk citations in the summary")
     parser.add_argument("--prompt", default="default", help="Prompt name to use. Options: basic, default, with_images, v1-v4, red_blue, lava_gap, dynamic_obstacles, simple_crossing, old")
     args = parser.parse_args()
 
     if args.plot_summary_changes:
         create_summary_changes_plot()
     elif args.experience_csv_path:
-        summarize_experience_csv(args.experience_csv_path)
+        summarize_experience_csv(
+            args.experience_csv_path,
+            use_image_refs=args.use_image_refs,
+            prompt_name=args.prompt,
+        )
     elif args.run_path:
         experience_id = args.experience_id or _latest_experience_id(args.run_path)
         run_experience_summary(run_path=args.run_path, experience_id=experience_id, use_image_refs=args.use_image_refs, prompt_name=args.prompt)
