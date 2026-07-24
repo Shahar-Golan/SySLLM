@@ -63,3 +63,10 @@ python -m pip install -r .\environments\requirements_minigrid.txt
 ## define multiple prompt versions for the agent
 shared\summarize.py
 
+# activating frame_description_viewer.py
+
+## open the Crafter description-frame viewer
+python tmp/src/frame_description_viewer.py --environment crafter --json-path "tmp/notes/updated_frames.json"
+
+## open the MiniGrid description-frame viewer
+python tmp/src/frame_description_viewer.py --environment minigrid --json-path "tmp/notes/minigrid/description_frames.json" --images-dir "trained_agent_minigrid\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v\experiences\experience-20260719_115939-ep_50-mode_optimal"
