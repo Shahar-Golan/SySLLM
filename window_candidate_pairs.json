@@ -1,0 +1,3936 @@
+{
+  "schema_version": "1.0",
+  "source_candidate_windows": "C:\\Users\\Shahar Golan\\VisualStudioProjects\\SySLLM\\candidate_windows.json",
+  "configuration": {
+    "top_q": 5,
+    "min_similarity": 0.35,
+    "mutual_only": false,
+    "allow_same_episode": false,
+    "direction_sensitive": false,
+    "include_terminal_critic": false,
+    "weights": {
+      "action": 0.35,
+      "semantic": 0.3,
+      "text": 0.2,
+      "outcome": 0.1,
+      "critic": 0.05
+    },
+    "hard_filters": [
+      "same episode excluded unless --allow-same-episode",
+      "terminal windows compared only with matching terminal outcomes",
+      "interaction windows compared only with matching interaction types",
+      "opposite reward signs excluded"
+    ],
+    "note": "Scores are for candidate retrieval only. They are not final graph edges or evidence that two windows express the same behavior."
+  },
+  "statistics": {
+    "episodes": 5,
+    "windows": 20,
+    "all_unordered_pairs": 190,
+    "compatible_unordered_pairs": 95,
+    "unique_retained_candidate_pairs": 53,
+    "mutual_retained_pairs": 42,
+    "hard_filter_rejections": {
+      "same_episode_excluded": 35,
+      "terminal_vs_nonterminal": 60
+    }
+  },
+  "compact_windows": {
+    "ep1_steps_1_4": {
+      "window_id": "ep1_steps_1_4",
+      "episode_id": "1",
+      "start_step": 1,
+      "end_step": 4,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.018074,
+        "mean_td_error": -0.003756,
+        "max_abs_td_error": 0.02844,
+        "surprising_steps": []
+      }
+    },
+    "ep1_steps_5_8": {
+      "window_id": "ep1_steps_5_8",
+      "episode_id": "1",
+      "start_step": 5,
+      "end_step": 8,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front_left"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.027625,
+        "mean_td_error": -0.001626,
+        "max_abs_td_error": 0.036049,
+        "surprising_steps": []
+      }
+    },
+    "ep1_steps_9_12": {
+      "window_id": "ep1_steps_9_12",
+      "episode_id": "1",
+      "start_step": 9,
+      "end_step": 12,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "critic_surprise",
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front_right"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.017255,
+        "mean_td_error": -0.004365,
+        "max_abs_td_error": 0.050888,
+        "surprising_steps": [
+          11
+        ]
+      }
+    },
+    "ep1_steps_13_17": {
+      "window_id": "ep1_steps_13_17",
+      "episode_id": "1",
+      "start_step": 13,
+      "end_step": 17,
+      "length": 5,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn",
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "move forward",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.8,
+        "turn": 0.2
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "reorientation action",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -3.0,
+      "goal_bearings": [
+        "front",
+        "front_left",
+        "left"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.694,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward then turn then forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead reorientation action terminal success. goal closer. goal visible. goal bearing front front_left left. reorientation. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.874019,
+        "mean_td_error": -0.043288,
+        "max_abs_td_error": 0.234984,
+        "surprising_steps": [
+          17
+        ]
+      }
+    },
+    "ep2_steps_1_6": {
+      "window_id": "ep2_steps_1_6",
+      "episode_id": "2",
+      "start_step": 1,
+      "end_step": 6,
+      "length": 6,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 5
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.8333333333333334,
+        "turn": 0.16666666666666666
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.066418,
+        "mean_td_error": 0.002424,
+        "max_abs_td_error": 0.031877,
+        "surprising_steps": []
+      }
+    },
+    "ep2_steps_7_11": {
+      "window_id": "ep2_steps_7_11",
+      "episode_id": "2",
+      "start_step": 7,
+      "end_step": 11,
+      "length": 5,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.6,
+        "turn": 0.4
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front",
+        "left"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.004594,
+        "mean_td_error": -0.007967,
+        "max_abs_td_error": 0.035433,
+        "surprising_steps": []
+      }
+    },
+    "ep2_steps_12_14": {
+      "window_id": "ep2_steps_12_14",
+      "episode_id": "2",
+      "start_step": 12,
+      "end_step": 14,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.748,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.909751,
+        "mean_td_error": -0.060184,
+        "max_abs_td_error": 0.196345,
+        "surprising_steps": [
+          14
+        ]
+      }
+    },
+    "ep3_steps_1_3": {
+      "window_id": "ep3_steps_1_3",
+      "episode_id": "3",
+      "start_step": 1,
+      "end_step": 3,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.6666666666666666,
+        "turn": 0.3333333333333333
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.047362,
+        "mean_td_error": 0.007709,
+        "max_abs_td_error": 0.021023,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_4_6": {
+      "window_id": "ep3_steps_4_6",
+      "episode_id": "3",
+      "start_step": 4,
+      "end_step": 6,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.6666666666666666,
+        "turn": 0.3333333333333333
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front_left"
+      ],
+      "direct_obstacles": [
+        "blue ball"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.025981,
+        "mean_td_error": 0.000228,
+        "max_abs_td_error": 0.008271,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_7_10": {
+      "window_id": "ep3_steps_7_10",
+      "episode_id": "3",
+      "start_step": 7,
+      "end_step": 10,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -3.0,
+      "goal_bearings": [
+        "front_right",
+        "right"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_right right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.046601,
+        "mean_td_error": 0.002726,
+        "max_abs_td_error": 0.026827,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_11_13": {
+      "window_id": "ep3_steps_11_13",
+      "episode_id": "3",
+      "start_step": 11,
+      "end_step": 13,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.3333333333333333,
+        "turn": 0.6666666666666666
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "unchanged",
+      "goal_distance_change": 0.0,
+      "goal_bearings": [
+        "front",
+        "right"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "reorientation while the goal is visible (right)",
+      "deterministic_description": "actions forward then turn. events goal visible obstacle observed directly ahead reorientation action. goal unchanged. goal visible. goal bearing front right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": -0.001612,
+        "mean_td_error": -0.00944,
+        "max_abs_td_error": 0.030699,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_14_16": {
+      "window_id": "ep3_steps_14_16",
+      "episode_id": "3",
+      "start_step": 14,
+      "end_step": 16,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.712,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.897386,
+        "mean_td_error": -0.068056,
+        "max_abs_td_error": 0.233506,
+        "surprising_steps": [
+          16
+        ]
+      }
+    },
+    "ep4_steps_1_6": {
+      "window_id": "ep4_steps_1_6",
+      "episode_id": "4",
+      "start_step": 1,
+      "end_step": 6,
+      "length": 6,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 5
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.8333333333333334,
+        "turn": 0.16666666666666666
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.07662,
+        "mean_td_error": 0.004173,
+        "max_abs_td_error": 0.039259,
+        "surprising_steps": []
+      }
+    },
+    "ep4_steps_7_11": {
+      "window_id": "ep4_steps_7_11",
+      "episode_id": "4",
+      "start_step": 7,
+      "end_step": 11,
+      "length": 5,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 5
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -4.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.802,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.912614,
+        "mean_td_error": -0.029534,
+        "max_abs_td_error": 0.141917,
+        "surprising_steps": [
+          11
+        ]
+      }
+    },
+    "ep5_steps_1_4": {
+      "window_id": "ep5_steps_1_4",
+      "episode_id": "5",
+      "start_step": 1,
+      "end_step": 4,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.5,
+        "turn": 0.5
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "unchanged",
+      "goal_distance_change": 0.0,
+      "goal_bearings": [
+        "front_left"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "reorientation while the goal is visible (left)",
+      "deterministic_description": "actions forward then turn. events goal visible obstacle observed directly ahead reorientation action. goal unchanged. goal visible. goal bearing front_left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.076263,
+        "mean_td_error": 0.010866,
+        "max_abs_td_error": 0.041543,
+        "surprising_steps": []
+      }
+    },
+    "ep5_steps_5_8": {
+      "window_id": "ep5_steps_5_8",
+      "episode_id": "5",
+      "start_step": 5,
+      "end_step": 8,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.007111,
+        "mean_td_error": -0.006816,
+        "max_abs_td_error": 0.021332,
+        "surprising_steps": []
+      }
+    },
+    "ep5_steps_9_12": {
+      "window_id": "ep5_steps_9_12",
+      "episode_id": "5",
+      "start_step": 9,
+      "end_step": 12,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "turn",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "turn right",
+          "count": 2
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.25,
+        "turn": 0.75
+      },
+      "turn_signature": [
+        "turn",
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "critic_surprise",
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "unchanged",
+      "goal_distance_change": 0.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "reorientation while the goal is visible (right)",
+      "deterministic_description": "actions forward then turn. events goal visible obstacle observed directly ahead reorientation action. goal unchanged. goal visible. goal bearing front. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": -0.083758,
+        "mean_td_error": -0.02918,
+        "max_abs_td_error": 0.089443,
+        "surprising_steps": [
+          12
+        ]
+      }
+    },
+    "ep5_steps_13_14": {
+      "window_id": "ep5_steps_13_14",
+      "episode_id": "5",
+      "start_step": 13,
+      "end_step": 14,
+      "length": 2,
+      "abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.5,
+        "turn": 0.5
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "critic_surprise",
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by left reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.07936,
+        "mean_td_error": 0.031572,
+        "max_abs_td_error": 0.083361,
+        "surprising_steps": [
+          14
+        ]
+      }
+    },
+    "ep5_steps_15_21": {
+      "window_id": "ep5_steps_15_21",
+      "episode_id": "5",
+      "start_step": 15,
+      "end_step": 21,
+      "length": 7,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "turn",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn",
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 4
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.7142857142857143,
+        "turn": 0.2857142857142857
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -4.0,
+      "goal_bearings": [
+        "front_left",
+        "front_right",
+        "right"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn then forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_left front_right right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.077066,
+        "mean_td_error": 0.002079,
+        "max_abs_td_error": 0.022266,
+        "surprising_steps": []
+      }
+    },
+    "ep5_steps_22_23": {
+      "window_id": "ep5_steps_22_23",
+      "episode_id": "5",
+      "start_step": 22,
+      "end_step": 23,
+      "length": 2,
+      "abstract_actions": [
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -1.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.586,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.933829,
+        "mean_td_error": -0.178636,
+        "max_abs_td_error": 0.358345,
+        "surprising_steps": [
+          23
+        ]
+      }
+    }
+  },
+  "neighbors_by_window": {
+    "ep1_steps_1_4": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep5_steps_5_8",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.967,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.79001
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep3_steps_1_3",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.944663,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.592886
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_1_6",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.933933,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.660919
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep4_steps_1_6",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.927569,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.533635
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_13_14",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.881259,
+        "similarity_breakdown": {
+          "action": 0.846383,
+          "semantic": 0.916667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.200509
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep1_steps_5_8": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_4_6",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.958068,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.975,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.710976
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep3_steps_7_10",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.922684,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.875,
+          "text": 0.872605,
+          "outcome": 1.0,
+          "critic": 0.713264
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.915872,
+        "similarity_breakdown": {
+          "action": 0.945445,
+          "semantic": 0.9,
+          "text": 0.884108,
+          "outcome": 1.0,
+          "critic": 0.762883
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep5_steps_15_21",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.86822,
+        "similarity_breakdown": {
+          "action": 0.801993,
+          "semantic": 0.933333,
+          "text": 0.886731,
+          "outcome": 1.0,
+          "critic": 0.603531
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_1_4",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.784871,
+        "similarity_breakdown": {
+          "action": 0.91305,
+          "semantic": 0.645833,
+          "text": 0.844435,
+          "outcome": 0.75,
+          "critic": 0.553328
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep1_steps_9_12": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_7_10",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.934673,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.891667,
+          "text": 0.954212,
+          "outcome": 1.0,
+          "critic": 0.526616
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.900174,
+        "similarity_breakdown": {
+          "action": 0.945445,
+          "semantic": 0.866667,
+          "text": 0.87178,
+          "outcome": 1.0,
+          "critic": 0.69824
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep3_steps_4_6",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.894103,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.841667,
+          "text": 0.914478,
+          "outcome": 1.0,
+          "critic": 0.573768
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep5_steps_15_21",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.852331,
+        "similarity_breakdown": {
+          "action": 0.801993,
+          "semantic": 0.9,
+          "text": 0.897484,
+          "outcome": 1.0,
+          "critic": 0.442729
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_1_4",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.729711,
+        "similarity_breakdown": {
+          "action": 0.91305,
+          "semantic": 0.5375,
+          "text": 0.752552,
+          "outcome": 0.75,
+          "critic": 0.467673
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep1_steps_13_17": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_14_16",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.808249,
+        "similarity_breakdown": {
+          "action": 0.69955,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.523609
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep4_steps_7_11",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.807315,
+        "similarity_breakdown": {
+          "action": 0.74955,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.154923
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_12_14",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.792382,
+        "similarity_breakdown": {
+          "action": 0.69955,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.206275
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep5_steps_22_23",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.7627,
+        "similarity_breakdown": {
+          "action": 0.643836,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.002632
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      }
+    ],
+    "ep2_steps_1_6": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep4_steps_1_6",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.97608,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.821598
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep5_steps_5_8",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.934208,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.516413
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep1_steps_1_4",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.933933,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.660919
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep3_steps_1_3",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.916341,
+        "similarity_breakdown": {
+          "action": 0.871001,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.679806
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_13_14",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.855839,
+        "similarity_breakdown": {
+          "action": 0.774551,
+          "semantic": 0.891667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.344924
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep2_steps_7_11": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.915872,
+        "similarity_breakdown": {
+          "action": 0.945445,
+          "semantic": 0.9,
+          "text": 0.884108,
+          "outcome": 1.0,
+          "critic": 0.762883
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.900174,
+        "similarity_breakdown": {
+          "action": 0.945445,
+          "semantic": 0.866667,
+          "text": 0.87178,
+          "outcome": 1.0,
+          "critic": 0.69824
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep3_steps_7_10",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.887546,
+        "similarity_breakdown": {
+          "action": 0.945445,
+          "semantic": 0.875,
+          "text": 0.831862,
+          "outcome": 1.0,
+          "critic": 0.55535
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep3_steps_4_6",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.882847,
+        "similarity_breakdown": {
+          "action": 0.907297,
+          "semantic": 0.875,
+          "text": 0.884108,
+          "outcome": 1.0,
+          "critic": 0.519427
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_15_21",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.841364,
+        "similarity_breakdown": {
+          "action": 0.830588,
+          "semantic": 0.9,
+          "text": 0.788367,
+          "outcome": 1.0,
+          "critic": 0.45969
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep2_steps_12_14": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_14_16",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.967473,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.349468
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep5_steps_22_23",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.924359,
+        "similarity_breakdown": {
+          "action": 0.926667,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.00052
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep4_steps_7_11",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.922562,
+        "similarity_breakdown": {
+          "action": 0.91,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.081246
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep1_steps_13_17",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.792382,
+        "similarity_breakdown": {
+          "action": 0.69955,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.206275
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      }
+    ],
+    "ep3_steps_1_3": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep1_steps_1_4",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.944663,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.592886
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep5_steps_5_8",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.93854,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.620432
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_1_6",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.916341,
+        "similarity_breakdown": {
+          "action": 0.871001,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.679806
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep4_steps_1_6",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.913695,
+        "similarity_breakdown": {
+          "action": 0.871001,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.626893
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_13_14",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.907326,
+        "similarity_breakdown": {
+          "action": 0.908706,
+          "semantic": 0.916667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.285575
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep3_steps_4_6": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.958068,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.975,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.710976
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.894103,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.841667,
+          "text": 0.914478,
+          "outcome": 1.0,
+          "critic": 0.573768
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.882847,
+        "similarity_breakdown": {
+          "action": 0.907297,
+          "semantic": 0.875,
+          "text": 0.884108,
+          "outcome": 1.0,
+          "critic": 0.519427
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep5_steps_15_21",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.848499,
+        "similarity_breakdown": {
+          "action": 0.761648,
+          "semantic": 0.908333,
+          "text": 0.886731,
+          "outcome": 1.0,
+          "critic": 0.641512
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_1_4",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.774419,
+        "similarity_breakdown": {
+          "action": 0.928468,
+          "semantic": 0.620833,
+          "text": 0.844435,
+          "outcome": 0.75,
+          "critic": 0.386374
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep3_steps_7_10": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.934673,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.891667,
+          "text": 0.954212,
+          "outcome": 1.0,
+          "critic": 0.526616
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.922684,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.875,
+          "text": 0.872605,
+          "outcome": 1.0,
+          "critic": 0.713264
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep5_steps_15_21",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.89095,
+        "similarity_breakdown": {
+          "action": 0.801993,
+          "semantic": 0.941667,
+          "text": 0.934669,
+          "outcome": 1.0,
+          "critic": 0.816365
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.887546,
+        "similarity_breakdown": {
+          "action": 0.945445,
+          "semantic": 0.875,
+          "text": 0.831862,
+          "outcome": 1.0,
+          "critic": 0.55535
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_1_4",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.722852,
+        "similarity_breakdown": {
+          "action": 0.91305,
+          "semantic": 0.520833,
+          "text": 0.718094,
+          "outcome": 0.75,
+          "critic": 0.568326
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      }
+    ],
+    "ep3_steps_11_13": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep5_steps_9_12",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.89076,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.875,
+          "text": 0.940519,
+          "outcome": 1.0,
+          "critic": 0.202741
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep5_steps_1_4",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.868032,
+        "similarity_breakdown": {
+          "action": 0.928468,
+          "semantic": 0.833333,
+          "text": 0.868029,
+          "outcome": 1.0,
+          "critic": 0.389244
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.76364,
+        "similarity_breakdown": {
+          "action": 0.863885,
+          "semantic": 0.645833,
+          "text": 0.744434,
+          "outcome": 0.75,
+          "critic": 0.872875
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.712945,
+        "similarity_breakdown": {
+          "action": 0.786773,
+          "semantic": 0.6125,
+          "text": 0.728733,
+          "outcome": 0.75,
+          "critic": 0.661552
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.69861,
+        "similarity_breakdown": {
+          "action": 0.786773,
+          "semantic": 0.579167,
+          "text": 0.718572,
+          "outcome": 0.75,
+          "critic": 0.615508
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      }
+    ],
+    "ep3_steps_14_16": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep2_steps_12_14",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.967473,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.349468
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep5_steps_22_23",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.924458,
+        "similarity_breakdown": {
+          "action": 0.926667,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.002494
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep4_steps_7_11",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.919794,
+        "similarity_breakdown": {
+          "action": 0.91,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.025881
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep1_steps_13_17",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.808249,
+        "similarity_breakdown": {
+          "action": 0.69955,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.523609
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      }
+    ],
+    "ep4_steps_1_6": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep2_steps_1_6",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.97608,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.821598
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep5_steps_5_8",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.929331,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.418881
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep1_steps_1_4",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.927569,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.533635
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep3_steps_1_3",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.913695,
+        "similarity_breakdown": {
+          "action": 0.871001,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.626893
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep5_steps_13_14",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.858671,
+        "similarity_breakdown": {
+          "action": 0.774551,
+          "semantic": 0.891667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.401573
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep4_steps_7_11": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep2_steps_12_14",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.922562,
+        "similarity_breakdown": {
+          "action": 0.91,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.081246
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep3_steps_14_16",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.919794,
+        "similarity_breakdown": {
+          "action": 0.91,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.025881
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep5_steps_22_23",
+        "candidate_episode_id": "5",
+        "preliminary_similarity": 0.899003,
+        "similarity_breakdown": {
+          "action": 0.854286,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 5.1e-05
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep1_steps_13_17",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.807315,
+        "similarity_breakdown": {
+          "action": 0.74955,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.154923
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      }
+    ],
+    "ep5_steps_1_4": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_11_13",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.868032,
+        "similarity_breakdown": {
+          "action": 0.928468,
+          "semantic": 0.833333,
+          "text": 0.868029,
+          "outcome": 1.0,
+          "critic": 0.389244
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.784871,
+        "similarity_breakdown": {
+          "action": 0.91305,
+          "semantic": 0.645833,
+          "text": 0.844435,
+          "outcome": 0.75,
+          "critic": 0.553328
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep3_steps_4_6",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.774419,
+        "similarity_breakdown": {
+          "action": 0.928468,
+          "semantic": 0.620833,
+          "text": 0.844435,
+          "outcome": 0.75,
+          "critic": 0.386374
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.739801,
+        "similarity_breakdown": {
+          "action": 0.950981,
+          "semantic": 0.545833,
+          "text": 0.72756,
+          "outcome": 0.75,
+          "critic": 0.453907
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.729711,
+        "similarity_breakdown": {
+          "action": 0.91305,
+          "semantic": 0.5375,
+          "text": 0.752552,
+          "outcome": 0.75,
+          "critic": 0.467673
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep5_steps_5_8": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep1_steps_1_4",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.967,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.79001
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep3_steps_1_3",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.93854,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.925,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.620432
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep2_steps_1_6",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.934208,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.516413
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep4_steps_1_6",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.929331,
+        "similarity_breakdown": {
+          "action": 0.923964,
+          "semantic": 0.95,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.418881
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.662921,
+        "similarity_breakdown": {
+          "action": 1.0,
+          "semantic": 0.233333,
+          "text": 0.678365,
+          "outcome": 0.75,
+          "critic": 0.644957
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      }
+    ],
+    "ep5_steps_9_12": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_11_13",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.89076,
+        "similarity_breakdown": {
+          "action": 0.942911,
+          "semantic": 0.875,
+          "text": 0.940519,
+          "outcome": 1.0,
+          "critic": 0.202741
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.713061,
+        "similarity_breakdown": {
+          "action": 0.839607,
+          "semantic": 0.5875,
+          "text": 0.791514,
+          "outcome": 0.75,
+          "critic": 0.192928
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.672264,
+        "similarity_breakdown": {
+          "action": 0.76,
+          "semantic": 0.5625,
+          "text": 0.764016,
+          "outcome": 0.75,
+          "critic": 0.194217
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep3_steps_4_6",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.664997,
+        "similarity_breakdown": {
+          "action": 0.786773,
+          "semantic": 0.5125,
+          "text": 0.77482,
+          "outcome": 0.75,
+          "critic": 0.118254
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.664448,
+        "similarity_breakdown": {
+          "action": 0.76,
+          "semantic": 0.5375,
+          "text": 0.77482,
+          "outcome": 0.75,
+          "critic": 0.144684
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      }
+    ],
+    "ep5_steps_13_14": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_1_3",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.907326,
+        "similarity_breakdown": {
+          "action": 0.908706,
+          "semantic": 0.916667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.285575
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep1_steps_1_4",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.881259,
+        "similarity_breakdown": {
+          "action": 0.846383,
+          "semantic": 0.916667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.200509
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep4_steps_1_6",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.858671,
+        "similarity_breakdown": {
+          "action": 0.774551,
+          "semantic": 0.891667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.401573
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep2_steps_1_6",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.855839,
+        "similarity_breakdown": {
+          "action": 0.774551,
+          "semantic": 0.891667,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.344924
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep3_steps_11_13",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.630193,
+        "similarity_breakdown": {
+          "action": 0.908706,
+          "semantic": 0.308333,
+          "text": 0.682142,
+          "outcome": 0.75,
+          "critic": 0.164356
+        },
+        "mutual_top_q": false,
+        "llm_review_priority": "medium",
+        "compatibility_notes": []
+      }
+    ],
+    "ep5_steps_15_21": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_7_10",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.89095,
+        "similarity_breakdown": {
+          "action": 0.801993,
+          "semantic": 0.941667,
+          "text": 0.934669,
+          "outcome": 1.0,
+          "critic": 0.816365
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep1_steps_5_8",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.86822,
+        "similarity_breakdown": {
+          "action": 0.801993,
+          "semantic": 0.933333,
+          "text": 0.886731,
+          "outcome": 1.0,
+          "critic": 0.603531
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep1_steps_9_12",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.852331,
+        "similarity_breakdown": {
+          "action": 0.801993,
+          "semantic": 0.9,
+          "text": 0.897484,
+          "outcome": 1.0,
+          "critic": 0.442729
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep3_steps_4_6",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.848499,
+        "similarity_breakdown": {
+          "action": 0.761648,
+          "semantic": 0.908333,
+          "text": 0.886731,
+          "outcome": 1.0,
+          "critic": 0.641512
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      },
+      {
+        "rank": 5,
+        "candidate_window_id": "ep2_steps_7_11",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.841364,
+        "similarity_breakdown": {
+          "action": 0.830588,
+          "semantic": 0.9,
+          "text": 0.788367,
+          "outcome": 1.0,
+          "critic": 0.45969
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": []
+      }
+    ],
+    "ep5_steps_22_23": [
+      {
+        "rank": 1,
+        "candidate_window_id": "ep3_steps_14_16",
+        "candidate_episode_id": "3",
+        "preliminary_similarity": 0.924458,
+        "similarity_breakdown": {
+          "action": 0.926667,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.002494
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 2,
+        "candidate_window_id": "ep2_steps_12_14",
+        "candidate_episode_id": "2",
+        "preliminary_similarity": 0.924359,
+        "similarity_breakdown": {
+          "action": 0.926667,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 0.00052
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 3,
+        "candidate_window_id": "ep4_steps_7_11",
+        "candidate_episode_id": "4",
+        "preliminary_similarity": 0.899003,
+        "similarity_breakdown": {
+          "action": 0.854286,
+          "semantic": 1.0,
+          "text": 1.0,
+          "outcome": 1.0,
+          "critic": 5.1e-05
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      },
+      {
+        "rank": 4,
+        "candidate_window_id": "ep1_steps_13_17",
+        "candidate_episode_id": "1",
+        "preliminary_similarity": 0.7627,
+        "similarity_breakdown": {
+          "action": 0.643836,
+          "semantic": 0.875,
+          "text": 0.873631,
+          "outcome": 1.0,
+          "critic": 0.002632
+        },
+        "mutual_top_q": true,
+        "llm_review_priority": "high",
+        "compatibility_notes": [
+          "both terminal: success"
+        ]
+      }
+    ]
+  },
+  "candidate_pairs": [
+    {
+      "window_a": "ep2_steps_1_6",
+      "window_b": "ep4_steps_1_6",
+      "episode_a": "2",
+      "episode_b": "4",
+      "preliminary_similarity": 0.97608,
+      "similarity_breakdown": {
+        "action": 1.0,
+        "semantic": 0.95,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.821598
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_12_14",
+      "window_b": "ep3_steps_14_16",
+      "episode_a": "2",
+      "episode_b": "3",
+      "preliminary_similarity": 0.967473,
+      "similarity_breakdown": {
+        "action": 1.0,
+        "semantic": 1.0,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.349468
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_1_4",
+      "window_b": "ep5_steps_5_8",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.967,
+      "similarity_breakdown": {
+        "action": 1.0,
+        "semantic": 0.925,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.79001
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep3_steps_4_6",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.958068,
+      "similarity_breakdown": {
+        "action": 0.942911,
+        "semantic": 0.975,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.710976
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_1_4",
+      "window_b": "ep3_steps_1_3",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.944663,
+      "similarity_breakdown": {
+        "action": 0.942911,
+        "semantic": 0.95,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.592886
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_1_3",
+      "window_b": "ep5_steps_5_8",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.93854,
+      "similarity_breakdown": {
+        "action": 0.942911,
+        "semantic": 0.925,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.620432
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep3_steps_7_10",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.934673,
+      "similarity_breakdown": {
+        "action": 1.0,
+        "semantic": 0.891667,
+        "text": 0.954212,
+        "outcome": 1.0,
+        "critic": 0.526616
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_1_6",
+      "window_b": "ep5_steps_5_8",
+      "episode_a": "2",
+      "episode_b": "5",
+      "preliminary_similarity": 0.934208,
+      "similarity_breakdown": {
+        "action": 0.923964,
+        "semantic": 0.95,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.516413
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_1_4",
+      "window_b": "ep2_steps_1_6",
+      "episode_a": "1",
+      "episode_b": "2",
+      "preliminary_similarity": 0.933933,
+      "similarity_breakdown": {
+        "action": 0.923964,
+        "semantic": 0.925,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.660919
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep4_steps_1_6",
+      "window_b": "ep5_steps_5_8",
+      "episode_a": "4",
+      "episode_b": "5",
+      "preliminary_similarity": 0.929331,
+      "similarity_breakdown": {
+        "action": 0.923964,
+        "semantic": 0.95,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.418881
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_1_4",
+      "window_b": "ep4_steps_1_6",
+      "episode_a": "1",
+      "episode_b": "4",
+      "preliminary_similarity": 0.927569,
+      "similarity_breakdown": {
+        "action": 0.923964,
+        "semantic": 0.925,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.533635
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_14_16",
+      "window_b": "ep5_steps_22_23",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.924458,
+      "similarity_breakdown": {
+        "action": 0.926667,
+        "semantic": 1.0,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.002494
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_12_14",
+      "window_b": "ep5_steps_22_23",
+      "episode_a": "2",
+      "episode_b": "5",
+      "preliminary_similarity": 0.924359,
+      "similarity_breakdown": {
+        "action": 0.926667,
+        "semantic": 1.0,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.00052
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep3_steps_7_10",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.922684,
+      "similarity_breakdown": {
+        "action": 1.0,
+        "semantic": 0.875,
+        "text": 0.872605,
+        "outcome": 1.0,
+        "critic": 0.713264
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_12_14",
+      "window_b": "ep4_steps_7_11",
+      "episode_a": "2",
+      "episode_b": "4",
+      "preliminary_similarity": 0.922562,
+      "similarity_breakdown": {
+        "action": 0.91,
+        "semantic": 1.0,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.081246
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_14_16",
+      "window_b": "ep4_steps_7_11",
+      "episode_a": "3",
+      "episode_b": "4",
+      "preliminary_similarity": 0.919794,
+      "similarity_breakdown": {
+        "action": 0.91,
+        "semantic": 1.0,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.025881
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_1_6",
+      "window_b": "ep3_steps_1_3",
+      "episode_a": "2",
+      "episode_b": "3",
+      "preliminary_similarity": 0.916341,
+      "similarity_breakdown": {
+        "action": 0.871001,
+        "semantic": 0.925,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.679806
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep2_steps_7_11",
+      "episode_a": "1",
+      "episode_b": "2",
+      "preliminary_similarity": 0.915872,
+      "similarity_breakdown": {
+        "action": 0.945445,
+        "semantic": 0.9,
+        "text": 0.884108,
+        "outcome": 1.0,
+        "critic": 0.762883
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_1_3",
+      "window_b": "ep4_steps_1_6",
+      "episode_a": "3",
+      "episode_b": "4",
+      "preliminary_similarity": 0.913695,
+      "similarity_breakdown": {
+        "action": 0.871001,
+        "semantic": 0.925,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.626893
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_1_3",
+      "window_b": "ep5_steps_13_14",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.907326,
+      "similarity_breakdown": {
+        "action": 0.908706,
+        "semantic": 0.916667,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.285575
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep2_steps_7_11",
+      "episode_a": "1",
+      "episode_b": "2",
+      "preliminary_similarity": 0.900174,
+      "similarity_breakdown": {
+        "action": 0.945445,
+        "semantic": 0.866667,
+        "text": 0.87178,
+        "outcome": 1.0,
+        "critic": 0.69824
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep4_steps_7_11",
+      "window_b": "ep5_steps_22_23",
+      "episode_a": "4",
+      "episode_b": "5",
+      "preliminary_similarity": 0.899003,
+      "similarity_breakdown": {
+        "action": 0.854286,
+        "semantic": 1.0,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 5.1e-05
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep3_steps_4_6",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.894103,
+      "similarity_breakdown": {
+        "action": 0.942911,
+        "semantic": 0.841667,
+        "text": 0.914478,
+        "outcome": 1.0,
+        "critic": 0.573768
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_7_10",
+      "window_b": "ep5_steps_15_21",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.89095,
+      "similarity_breakdown": {
+        "action": 0.801993,
+        "semantic": 0.941667,
+        "text": 0.934669,
+        "outcome": 1.0,
+        "critic": 0.816365
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_11_13",
+      "window_b": "ep5_steps_9_12",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.89076,
+      "similarity_breakdown": {
+        "action": 0.942911,
+        "semantic": 0.875,
+        "text": 0.940519,
+        "outcome": 1.0,
+        "critic": 0.202741
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_7_11",
+      "window_b": "ep3_steps_7_10",
+      "episode_a": "2",
+      "episode_b": "3",
+      "preliminary_similarity": 0.887546,
+      "similarity_breakdown": {
+        "action": 0.945445,
+        "semantic": 0.875,
+        "text": 0.831862,
+        "outcome": 1.0,
+        "critic": 0.55535
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_7_11",
+      "window_b": "ep3_steps_4_6",
+      "episode_a": "2",
+      "episode_b": "3",
+      "preliminary_similarity": 0.882847,
+      "similarity_breakdown": {
+        "action": 0.907297,
+        "semantic": 0.875,
+        "text": 0.884108,
+        "outcome": 1.0,
+        "critic": 0.519427
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_1_4",
+      "window_b": "ep5_steps_13_14",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.881259,
+      "similarity_breakdown": {
+        "action": 0.846383,
+        "semantic": 0.916667,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.200509
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep5_steps_15_21",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.86822,
+      "similarity_breakdown": {
+        "action": 0.801993,
+        "semantic": 0.933333,
+        "text": 0.886731,
+        "outcome": 1.0,
+        "critic": 0.603531
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_11_13",
+      "window_b": "ep5_steps_1_4",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.868032,
+      "similarity_breakdown": {
+        "action": 0.928468,
+        "semantic": 0.833333,
+        "text": 0.868029,
+        "outcome": 1.0,
+        "critic": 0.389244
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep4_steps_1_6",
+      "window_b": "ep5_steps_13_14",
+      "episode_a": "4",
+      "episode_b": "5",
+      "preliminary_similarity": 0.858671,
+      "similarity_breakdown": {
+        "action": 0.774551,
+        "semantic": 0.891667,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.401573
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_1_6",
+      "window_b": "ep5_steps_13_14",
+      "episode_a": "2",
+      "episode_b": "5",
+      "preliminary_similarity": 0.855839,
+      "similarity_breakdown": {
+        "action": 0.774551,
+        "semantic": 0.891667,
+        "text": 1.0,
+        "outcome": 1.0,
+        "critic": 0.344924
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep5_steps_15_21",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.852331,
+      "similarity_breakdown": {
+        "action": 0.801993,
+        "semantic": 0.9,
+        "text": 0.897484,
+        "outcome": 1.0,
+        "critic": 0.442729
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_4_6",
+      "window_b": "ep5_steps_15_21",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.848499,
+      "similarity_breakdown": {
+        "action": 0.761648,
+        "semantic": 0.908333,
+        "text": 0.886731,
+        "outcome": 1.0,
+        "critic": 0.641512
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_7_11",
+      "window_b": "ep5_steps_15_21",
+      "episode_a": "2",
+      "episode_b": "5",
+      "preliminary_similarity": 0.841364,
+      "similarity_breakdown": {
+        "action": 0.830588,
+        "semantic": 0.9,
+        "text": 0.788367,
+        "outcome": 1.0,
+        "critic": 0.45969
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_13_17",
+      "window_b": "ep3_steps_14_16",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.808249,
+      "similarity_breakdown": {
+        "action": 0.69955,
+        "semantic": 0.875,
+        "text": 0.873631,
+        "outcome": 1.0,
+        "critic": 0.523609
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_13_17",
+      "window_b": "ep4_steps_7_11",
+      "episode_a": "1",
+      "episode_b": "4",
+      "preliminary_similarity": 0.807315,
+      "similarity_breakdown": {
+        "action": 0.74955,
+        "semantic": 0.875,
+        "text": 0.873631,
+        "outcome": 1.0,
+        "critic": 0.154923
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_13_17",
+      "window_b": "ep2_steps_12_14",
+      "episode_a": "1",
+      "episode_b": "2",
+      "preliminary_similarity": 0.792382,
+      "similarity_breakdown": {
+        "action": 0.69955,
+        "semantic": 0.875,
+        "text": 0.873631,
+        "outcome": 1.0,
+        "critic": 0.206275
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep5_steps_1_4",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.784871,
+      "similarity_breakdown": {
+        "action": 0.91305,
+        "semantic": 0.645833,
+        "text": 0.844435,
+        "outcome": 0.75,
+        "critic": 0.553328
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_4_6",
+      "window_b": "ep5_steps_1_4",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.774419,
+      "similarity_breakdown": {
+        "action": 0.928468,
+        "semantic": 0.620833,
+        "text": 0.844435,
+        "outcome": 0.75,
+        "critic": 0.386374
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_7_11",
+      "window_b": "ep3_steps_11_13",
+      "episode_a": "2",
+      "episode_b": "3",
+      "preliminary_similarity": 0.76364,
+      "similarity_breakdown": {
+        "action": 0.863885,
+        "semantic": 0.645833,
+        "text": 0.744434,
+        "outcome": 0.75,
+        "critic": 0.872875
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_13_17",
+      "window_b": "ep5_steps_22_23",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.7627,
+      "similarity_breakdown": {
+        "action": 0.643836,
+        "semantic": 0.875,
+        "text": 0.873631,
+        "outcome": 1.0,
+        "critic": 0.002632
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep2_steps_7_11",
+      "window_b": "ep5_steps_1_4",
+      "episode_a": "2",
+      "episode_b": "5",
+      "preliminary_similarity": 0.739801,
+      "similarity_breakdown": {
+        "action": 0.950981,
+        "semantic": 0.545833,
+        "text": 0.72756,
+        "outcome": 0.75,
+        "critic": 0.453907
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep5_steps_1_4",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.729711,
+      "similarity_breakdown": {
+        "action": 0.91305,
+        "semantic": 0.5375,
+        "text": 0.752552,
+        "outcome": 0.75,
+        "critic": 0.467673
+      },
+      "mutual_top_q": true,
+      "llm_review_priority": "high"
+    },
+    {
+      "window_a": "ep3_steps_7_10",
+      "window_b": "ep5_steps_1_4",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.722852,
+      "similarity_breakdown": {
+        "action": 0.91305,
+        "semantic": 0.520833,
+        "text": 0.718094,
+        "outcome": 0.75,
+        "critic": 0.568326
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep2_steps_7_11",
+      "window_b": "ep5_steps_9_12",
+      "episode_a": "2",
+      "episode_b": "5",
+      "preliminary_similarity": 0.713061,
+      "similarity_breakdown": {
+        "action": 0.839607,
+        "semantic": 0.5875,
+        "text": 0.791514,
+        "outcome": 0.75,
+        "critic": 0.192928
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep3_steps_11_13",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.712945,
+      "similarity_breakdown": {
+        "action": 0.786773,
+        "semantic": 0.6125,
+        "text": 0.728733,
+        "outcome": 0.75,
+        "critic": 0.661552
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep3_steps_11_13",
+      "episode_a": "1",
+      "episode_b": "3",
+      "preliminary_similarity": 0.69861,
+      "similarity_breakdown": {
+        "action": 0.786773,
+        "semantic": 0.579167,
+        "text": 0.718572,
+        "outcome": 0.75,
+        "critic": 0.615508
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_9_12",
+      "window_b": "ep5_steps_9_12",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.672264,
+      "similarity_breakdown": {
+        "action": 0.76,
+        "semantic": 0.5625,
+        "text": 0.764016,
+        "outcome": 0.75,
+        "critic": 0.194217
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep3_steps_4_6",
+      "window_b": "ep5_steps_9_12",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.664997,
+      "similarity_breakdown": {
+        "action": 0.786773,
+        "semantic": 0.5125,
+        "text": 0.77482,
+        "outcome": 0.75,
+        "critic": 0.118254
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep5_steps_9_12",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.664448,
+      "similarity_breakdown": {
+        "action": 0.76,
+        "semantic": 0.5375,
+        "text": 0.77482,
+        "outcome": 0.75,
+        "critic": 0.144684
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep1_steps_5_8",
+      "window_b": "ep5_steps_5_8",
+      "episode_a": "1",
+      "episode_b": "5",
+      "preliminary_similarity": 0.662921,
+      "similarity_breakdown": {
+        "action": 1.0,
+        "semantic": 0.233333,
+        "text": 0.678365,
+        "outcome": 0.75,
+        "critic": 0.644957
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    },
+    {
+      "window_a": "ep3_steps_11_13",
+      "window_b": "ep5_steps_13_14",
+      "episode_a": "3",
+      "episode_b": "5",
+      "preliminary_similarity": 0.630193,
+      "similarity_breakdown": {
+        "action": 0.908706,
+        "semantic": 0.308333,
+        "text": 0.682142,
+        "outcome": 0.75,
+        "critic": 0.164356
+      },
+      "mutual_top_q": false,
+      "llm_review_priority": "medium"
+    }
+  ]
+}

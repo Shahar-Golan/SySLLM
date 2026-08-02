@@ -1,0 +1,1670 @@
+{
+  "schema_version": "1.0",
+  "source_csv": "trained_agent_minigrid\\run-20260616-182001-fbf0xq2v-dummy-fbf0xq2v\\experiences\\experience-20260724_153835-ep_5-mode_optimal\\experience_steps.csv",
+  "configuration": {
+    "min_window_steps": 2,
+    "max_window_steps": 12,
+    "td_floor": 0.04,
+    "td_mad_multiplier": 2.0,
+    "boundary_merge_radius": 1,
+    "note": "TD error is used only as a critic-surprise cue; action and observable semantic changes have higher boundary priority."
+  },
+  "episodes": [
+    {
+      "episode_id": 1,
+      "number_of_steps": 17,
+      "td_surprise_threshold": 0.049087879,
+      "candidate_windows": [
+        {
+          "window_id": "ep1_steps_1_4",
+          "start_step": 1,
+          "end_step": 4,
+          "image_filenames": [
+            "image_episode_1_step_1.png",
+            "image_episode_1_step_2.png",
+            "image_episode_1_step_3.png",
+            "image_episode_1_step_4.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "initial navigation followed by right reorientation",
+          "boundary_reasons": [
+            "right turn completed before the next action phase",
+            "the goal became visible in the next observation"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "turn_completed": "turn right",
+            "goal_became_visible": true
+          },
+          "semantic_summary": {
+            "events": [
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": false,
+            "goal_start_distance": null,
+            "goal_end_distance": null,
+            "goal_distance_change": null,
+            "goal_bearings": [],
+            "direct_obstacles": [
+              "grey wall",
+              "blue ball"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.811064482,
+            "critic_value_end": 0.829138637,
+            "net_value_change": 0.018074155,
+            "mean_value_change": 0.004518539,
+            "mean_td_error": -0.003755615,
+            "max_abs_td_error": 0.02843993,
+            "td_surprise_threshold": 0.049087879,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 1,
+              "text": "There is a blue ball 1 tiles to the right.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 2,
+              "text": "There is a blue ball 2 tiles to the right.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 3,
+              "text": "There is a blue ball 1 tiles to the right.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 4,
+              "text": "There is a blue ball 1 tiles in front of.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep1_steps_5_8",
+          "start_step": 5,
+          "end_step": 8,
+          "image_filenames": [
+            "image_episode_1_step_5.png",
+            "image_episode_1_step_6.png",
+            "image_episode_1_step_7.png",
+            "image_episode_1_step_8.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn left"
+          ],
+          "proposed_behavior": "goal approach with obstacle-aware reorientation",
+          "boundary_reasons": [
+            "left turn completed before the next action phase",
+            "the goal's relative bearing changed"
+          ],
+          "boundary_score": 5.25,
+          "boundary_signals": {
+            "turn_completed": "turn left",
+            "goal_bearing_change": {
+              "before": "front_left",
+              "after": "front_right"
+            }
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 8,
+            "goal_end_distance": 6,
+            "goal_distance_change": -2,
+            "goal_bearings": [
+              "front_left"
+            ],
+            "direct_obstacles": [
+              "grey wall",
+              "blue ball"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.829138637,
+            "critic_value_end": 0.856763899,
+            "net_value_change": 0.027625263,
+            "mean_value_change": 0.006906316,
+            "mean_td_error": -0.001626107,
+            "max_abs_td_error": 0.036049451,
+            "td_surprise_threshold": 0.049087879,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 5,
+              "text": "There is a green goal 8 tiles in the front-left area.\nThere is a blue ball 4 tiles in the front-left area.\nThere is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 6,
+              "text": "There is a green goal 7 tiles in the front-left area.\nThere is a blue ball 5 tiles in the front-left area.\nThere is a blue ball 2 tiles in front of.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 7,
+              "text": "There is a green goal 6 tiles in the front-left area.\nThere is a blue ball 2 tiles to the left.\nThere is a blue ball 1 tiles to the left.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 8,
+              "text": "There is a green goal 6 tiles in the front-left area.\nThere is a blue ball 3 tiles to the left.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep1_steps_9_12",
+          "start_step": 9,
+          "end_step": 12,
+          "image_filenames": [
+            "image_episode_1_step_9.png",
+            "image_episode_1_step_10.png",
+            "image_episode_1_step_11.png",
+            "image_episode_1_step_12.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "goal approach with obstacle-aware reorientation",
+          "boundary_reasons": [
+            "absolute TD error exceeded the episode's robust surprise threshold",
+            "right turn completed before the next action phase",
+            "the goal's relative bearing changed"
+          ],
+          "boundary_score": 6.75,
+          "boundary_signals": {
+            "critic_surprise": {
+              "abs_td_error": 0.050887879133224456,
+              "threshold": 0.04908787875163559
+            },
+            "turn_completed": "turn right",
+            "goal_bearing_change": {
+              "before": "front_right",
+              "after": "front_left"
+            }
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 6,
+            "goal_end_distance": 4,
+            "goal_distance_change": -2,
+            "goal_bearings": [
+              "front_right"
+            ],
+            "direct_obstacles": [
+              "blue ball",
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.856763899,
+            "critic_value_end": 0.874019265,
+            "net_value_change": 0.017255366,
+            "mean_value_change": 0.004313841,
+            "mean_td_error": -0.004365256,
+            "max_abs_td_error": 0.050887879,
+            "td_surprise_threshold": 0.049087879,
+            "surprising_steps": [
+              11
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 9,
+              "text": "There is a blue ball 5 tiles in the front-left area.\nThere is a blue ball 2 tiles in front of.\nThere is a green goal 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 10,
+              "text": "There is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 1 tiles to the right.\nThere is a green goal 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 11,
+              "text": "There is a blue ball 1 tiles to the left.\nThere is a blue ball 2 tiles to the right.\nThere is a green goal 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            },
+            {
+              "step": 12,
+              "text": "There is a blue ball 1 tiles in front of.\nThere is a blue ball 1 tiles to the right.\nThere is a green goal 4 tiles in the front-right area.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep1_steps_13_17",
+          "start_step": 13,
+          "end_step": 17,
+          "image_filenames": [
+            "image_episode_1_step_13.png",
+            "image_episode_1_step_14.png",
+            "image_episode_1_step_15.png",
+            "image_episode_1_step_16.png",
+            "image_episode_1_step_17.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn left",
+            "move forward"
+          ],
+          "proposed_behavior": "final goal alignment and successful goal entry",
+          "boundary_reasons": [
+            "episode ended",
+            "the final transition received a positive reward"
+          ],
+          "boundary_score": 15.0,
+          "boundary_signals": {
+            "episode_end": true,
+            "terminal_success": 0.694
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action",
+              "non-zero reward",
+              "terminal success"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 4,
+            "goal_end_distance": 1,
+            "goal_distance_change": -3,
+            "goal_bearings": [
+              "front_left",
+              "left",
+              "front"
+            ],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.694,
+            "terminal_outcome": "success"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.874019265,
+            "critic_value_end": 0.0,
+            "net_value_change": -0.874019265,
+            "mean_value_change": -0.174803853,
+            "mean_td_error": -0.043288351,
+            "max_abs_td_error": 0.234983802,
+            "td_surprise_threshold": 0.049087879,
+            "surprising_steps": [
+              17
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 13,
+              "text": "There is a green goal 4 tiles in the front-left area.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 14,
+              "text": "There is a green goal 3 tiles in the front-left area.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 15,
+              "text": "There is a green goal 2 tiles in the front-left area.\nThere is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            },
+            {
+              "step": 16,
+              "text": "There is a green goal 1 tiles to the left.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            },
+            {
+              "step": 17,
+              "text": "There is a blue ball 4 tiles in the front-left area.\nThere is a blue ball 2 tiles to the left.\nThere is a green goal 1 tiles in front of.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles to the right.\nThere is a grey wall 2 tiles to the right.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": 2,
+      "number_of_steps": 14,
+      "td_surprise_threshold": 0.04,
+      "candidate_windows": [
+        {
+          "window_id": "ep2_steps_1_6",
+          "start_step": 1,
+          "end_step": 6,
+          "image_filenames": [
+            "image_episode_2_step_1.png",
+            "image_episode_2_step_2.png",
+            "image_episode_2_step_3.png",
+            "image_episode_2_step_4.png",
+            "image_episode_2_step_5.png",
+            "image_episode_2_step_6.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "initial navigation followed by right reorientation",
+          "boundary_reasons": [
+            "right turn completed before the next action phase",
+            "the goal became visible in the next observation"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "turn_completed": "turn right",
+            "goal_became_visible": true
+          },
+          "semantic_summary": {
+            "events": [
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": false,
+            "goal_start_distance": null,
+            "goal_end_distance": null,
+            "goal_distance_change": null,
+            "goal_bearings": [],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.838738799,
+            "critic_value_end": 0.905156553,
+            "net_value_change": 0.066417754,
+            "mean_value_change": 0.011069626,
+            "mean_td_error": 0.002424439,
+            "max_abs_td_error": 0.031876619,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 1,
+              "text": "There is a blue ball 5 tiles in the front-right area.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 2,
+              "text": "There is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 3,
+              "text": "There is a blue ball 3 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 4,
+              "text": "There is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 5,
+              "text": "There is a blue ball 3 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            },
+            {
+              "step": 6,
+              "text": "There is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep2_steps_7_11",
+          "start_step": 7,
+          "end_step": 11,
+          "image_filenames": [
+            "image_episode_2_step_7.png",
+            "image_episode_2_step_8.png",
+            "image_episode_2_step_9.png",
+            "image_episode_2_step_10.png",
+            "image_episode_2_step_11.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right",
+            "turn left"
+          ],
+          "proposed_behavior": "goal approach with obstacle-aware reorientation",
+          "boundary_reasons": [
+            "the goal's relative bearing changed",
+            "left turn completed before the next action phase"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "goal_bearing_change": [
+              {
+                "before": "front",
+                "after": "left"
+              },
+              {
+                "before": "left",
+                "after": "front"
+              }
+            ],
+            "turn_completed": "turn left"
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 5,
+            "goal_end_distance": 3,
+            "goal_distance_change": -2,
+            "goal_bearings": [
+              "front",
+              "left"
+            ],
+            "direct_obstacles": [
+              "blue ball",
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.905156553,
+            "critic_value_end": 0.909750879,
+            "net_value_change": 0.004594326,
+            "mean_value_change": 0.000918865,
+            "mean_td_error": -0.007966939,
+            "max_abs_td_error": 0.035433071,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 7,
+              "text": "There is a green goal 5 tiles in front of.\nThere is a blue ball 4 tiles in front of.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 8,
+              "text": "There is a green goal 4 tiles in front of.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 9,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 2 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 10,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 11,
+              "text": "There is a blue ball 5 tiles in the front-left area.\nThere is a green goal 3 tiles to the left.\nThere is a blue ball 6 tiles in the front-left area.\nThere is a blue ball 2 tiles in the front-left area.\nThere is a blue ball 2 tiles in front of.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep2_steps_12_14",
+          "start_step": 12,
+          "end_step": 14,
+          "image_filenames": [
+            "image_episode_2_step_12.png",
+            "image_episode_2_step_13.png",
+            "image_episode_2_step_14.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward"
+          ],
+          "proposed_behavior": "final goal alignment and successful goal entry",
+          "boundary_reasons": [
+            "episode ended",
+            "the final transition received a positive reward"
+          ],
+          "boundary_score": 15.0,
+          "boundary_signals": {
+            "episode_end": true,
+            "terminal_success": 0.748
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "non-zero reward",
+              "terminal success"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 3,
+            "goal_end_distance": 1,
+            "goal_distance_change": -2,
+            "goal_bearings": [
+              "front"
+            ],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.748,
+            "terminal_outcome": "success"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.909750879,
+            "critic_value_end": 0.0,
+            "net_value_change": -0.909750879,
+            "mean_value_change": -0.303250293,
+            "mean_td_error": -0.0601838,
+            "max_abs_td_error": 0.196345091,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": [
+              14
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 12,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 13,
+              "text": "There is a green goal 2 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 14,
+              "text": "There is a green goal 1 tiles in front of.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": 3,
+      "number_of_steps": 16,
+      "td_surprise_threshold": 0.04,
+      "candidate_windows": [
+        {
+          "window_id": "ep3_steps_1_3",
+          "start_step": 1,
+          "end_step": 3,
+          "image_filenames": [
+            "image_episode_3_step_1.png",
+            "image_episode_3_step_2.png",
+            "image_episode_3_step_3.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "initial navigation followed by right reorientation",
+          "boundary_reasons": [
+            "right turn completed before the next action phase",
+            "the goal became visible in the next observation"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "turn_completed": "turn right",
+            "goal_became_visible": true
+          },
+          "semantic_summary": {
+            "events": [
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": false,
+            "goal_start_distance": null,
+            "goal_end_distance": null,
+            "goal_distance_change": null,
+            "goal_bearings": [],
+            "direct_obstacles": [
+              "blue ball",
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.779054046,
+            "critic_value_end": 0.826416194,
+            "net_value_change": 0.047362149,
+            "mean_value_change": 0.015787383,
+            "mean_td_error": 0.007708567,
+            "max_abs_td_error": 0.021023117,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 1,
+              "text": "There is a blue ball 4 tiles in front of.\nThere is a blue ball 2 tiles in front of.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 2,
+              "text": "There is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 3,
+              "text": "There is a blue ball 2 tiles in front of.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep3_steps_4_6",
+          "start_step": 4,
+          "end_step": 6,
+          "image_filenames": [
+            "image_episode_3_step_4.png",
+            "image_episode_3_step_5.png",
+            "image_episode_3_step_6.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "turn left"
+          ],
+          "proposed_behavior": "goal approach with obstacle-aware reorientation",
+          "boundary_reasons": [
+            "left turn completed before the next action phase",
+            "the goal's relative bearing changed"
+          ],
+          "boundary_score": 5.25,
+          "boundary_signals": {
+            "turn_completed": "turn left",
+            "goal_bearing_change": {
+              "before": "front_left",
+              "after": "front_right"
+            }
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 8,
+            "goal_end_distance": 6,
+            "goal_distance_change": -2,
+            "goal_bearings": [
+              "front_left"
+            ],
+            "direct_obstacles": [
+              "blue ball"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.826416194,
+            "critic_value_end": 0.852397561,
+            "net_value_change": 0.025981367,
+            "mean_value_change": 0.008660456,
+            "mean_td_error": 0.000228015,
+            "max_abs_td_error": 0.008271499,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 4,
+              "text": "There is a green goal 8 tiles in the front-left area.\nThere is a blue ball 4 tiles in the front-left area.\nThere is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 2 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 5,
+              "text": "There is a green goal 7 tiles in the front-left area.\nThere is a blue ball 3 tiles in front of.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 6,
+              "text": "There is a green goal 6 tiles in the front-left area.\nThere is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 1 tiles in front of.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep3_steps_7_10",
+          "start_step": 7,
+          "end_step": 10,
+          "image_filenames": [
+            "image_episode_3_step_7.png",
+            "image_episode_3_step_8.png",
+            "image_episode_3_step_9.png",
+            "image_episode_3_step_10.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "goal approach with obstacle-aware reorientation",
+          "boundary_reasons": [
+            "the goal's relative bearing changed",
+            "right turn completed before the next action phase"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "goal_bearing_change": [
+              {
+                "before": "front_right",
+                "after": "right"
+              },
+              {
+                "before": "right",
+                "after": "front"
+              }
+            ],
+            "turn_completed": "turn right"
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 6,
+            "goal_end_distance": 3,
+            "goal_distance_change": -3,
+            "goal_bearings": [
+              "front_right",
+              "right"
+            ],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.852397561,
+            "critic_value_end": 0.89899838,
+            "net_value_change": 0.046600819,
+            "mean_value_change": 0.011650205,
+            "mean_td_error": 0.002726052,
+            "max_abs_td_error": 0.026826556,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 7,
+              "text": "There is a blue ball 5 tiles in the front-left area.\nThere is a blue ball 1 tiles to the left.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a blue ball 2 tiles to the right.\nThere is a green goal 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 8,
+              "text": "There is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 2 tiles to the left.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a green goal 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 9,
+              "text": "There is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 2 tiles to the right.\nThere is a green goal 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            },
+            {
+              "step": 10,
+              "text": "There is a blue ball 1 tiles to the right.\nThere is a green goal 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep3_steps_11_13",
+          "start_step": 11,
+          "end_step": 13,
+          "image_filenames": [
+            "image_episode_3_step_11.png",
+            "image_episode_3_step_12.png",
+            "image_episode_3_step_13.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "turn left",
+            "turn right"
+          ],
+          "proposed_behavior": "reorientation while the goal is visible (right)",
+          "boundary_reasons": [
+            "the goal's relative bearing changed",
+            "right turn completed before the next action phase"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "goal_bearing_change": [
+              {
+                "before": "front",
+                "after": "right"
+              },
+              {
+                "before": "right",
+                "after": "front"
+              }
+            ],
+            "turn_completed": "turn right"
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 3,
+            "goal_end_distance": 3,
+            "goal_distance_change": 0,
+            "goal_bearings": [
+              "front",
+              "right"
+            ],
+            "direct_obstacles": [
+              "grey wall",
+              "blue ball"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.89899838,
+            "critic_value_end": 0.897385955,
+            "net_value_change": -0.001612425,
+            "mean_value_change": -0.000537475,
+            "mean_td_error": -0.009440072,
+            "max_abs_td_error": 0.030698539,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 11,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 12,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 13,
+              "text": "There is a blue ball 1 tiles to the right.\nThere is a green goal 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep3_steps_14_16",
+          "start_step": 14,
+          "end_step": 16,
+          "image_filenames": [
+            "image_episode_3_step_14.png",
+            "image_episode_3_step_15.png",
+            "image_episode_3_step_16.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward"
+          ],
+          "proposed_behavior": "final goal alignment and successful goal entry",
+          "boundary_reasons": [
+            "episode ended",
+            "the final transition received a positive reward"
+          ],
+          "boundary_score": 15.0,
+          "boundary_signals": {
+            "episode_end": true,
+            "terminal_success": 0.712
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "non-zero reward",
+              "terminal success"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 3,
+            "goal_end_distance": 1,
+            "goal_distance_change": -2,
+            "goal_bearings": [
+              "front"
+            ],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.712,
+            "terminal_outcome": "success"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.897385955,
+            "critic_value_end": 0.0,
+            "net_value_change": -0.897385955,
+            "mean_value_change": -0.299128652,
+            "mean_td_error": -0.068055704,
+            "max_abs_td_error": 0.233506322,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": [
+              16
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 14,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 15,
+              "text": "There is a green goal 2 tiles in front of.\nThere is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 16,
+              "text": "There is a green goal 1 tiles in front of.\nThere is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": 4,
+      "number_of_steps": 11,
+      "td_surprise_threshold": 0.04,
+      "candidate_windows": [
+        {
+          "window_id": "ep4_steps_1_6",
+          "start_step": 1,
+          "end_step": 6,
+          "image_filenames": [
+            "image_episode_4_step_1.png",
+            "image_episode_4_step_2.png",
+            "image_episode_4_step_3.png",
+            "image_episode_4_step_4.png",
+            "image_episode_4_step_5.png",
+            "image_episode_4_step_6.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "initial navigation followed by right reorientation",
+          "boundary_reasons": [
+            "right turn completed before the next action phase",
+            "the goal became visible in the next observation"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "turn_completed": "turn right",
+            "goal_became_visible": true
+          },
+          "semantic_summary": {
+            "events": [
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": false,
+            "goal_start_distance": null,
+            "goal_end_distance": null,
+            "goal_distance_change": null,
+            "goal_bearings": [],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.835994482,
+            "critic_value_end": 0.912613988,
+            "net_value_change": 0.076619506,
+            "mean_value_change": 0.012769918,
+            "mean_td_error": 0.004173389,
+            "max_abs_td_error": 0.03925948,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 1,
+              "text": "There is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 2,
+              "text": "There is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 3,
+              "text": "There is a blue ball 2 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 4,
+              "text": "There is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 5,
+              "text": "There is a blue ball 1 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            },
+            {
+              "step": 6,
+              "text": "There is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep4_steps_7_11",
+          "start_step": 7,
+          "end_step": 11,
+          "image_filenames": [
+            "image_episode_4_step_7.png",
+            "image_episode_4_step_8.png",
+            "image_episode_4_step_9.png",
+            "image_episode_4_step_10.png",
+            "image_episode_4_step_11.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward"
+          ],
+          "proposed_behavior": "final goal alignment and successful goal entry",
+          "boundary_reasons": [
+            "episode ended",
+            "the final transition received a positive reward"
+          ],
+          "boundary_score": 15.0,
+          "boundary_signals": {
+            "episode_end": true,
+            "terminal_success": 0.802
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "non-zero reward",
+              "terminal success"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 5,
+            "goal_end_distance": 1,
+            "goal_distance_change": -4,
+            "goal_bearings": [
+              "front"
+            ],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.802,
+            "terminal_outcome": "success"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.912613988,
+            "critic_value_end": 0.0,
+            "net_value_change": -0.912613988,
+            "mean_value_change": -0.182522798,
+            "mean_td_error": -0.029534482,
+            "max_abs_td_error": 0.141917229,
+            "td_surprise_threshold": 0.04,
+            "surprising_steps": [
+              11
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 7,
+              "text": "There is a green goal 5 tiles in front of.\nThere is a blue ball 3 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 8,
+              "text": "There is a green goal 4 tiles in front of.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 9,
+              "text": "There is a green goal 3 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 10,
+              "text": "There is a green goal 2 tiles in front of.\nThere is a blue ball 1 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 11,
+              "text": "There is a green goal 1 tiles in front of.\nThere is a blue ball 1 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "episode_id": 5,
+      "number_of_steps": 23,
+      "td_surprise_threshold": 0.043086421,
+      "candidate_windows": [
+        {
+          "window_id": "ep5_steps_1_4",
+          "start_step": 1,
+          "end_step": 4,
+          "image_filenames": [
+            "image_episode_5_step_1.png",
+            "image_episode_5_step_2.png",
+            "image_episode_5_step_3.png",
+            "image_episode_5_step_4.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "turn right",
+            "turn left"
+          ],
+          "proposed_behavior": "reorientation while the goal is visible (left)",
+          "boundary_reasons": [
+            "the goal became visible in the next observation",
+            "left turn completed before the next action phase"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "goal_became_visible": true,
+            "turn_completed": "turn left"
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 8,
+            "goal_end_distance": 8,
+            "goal_distance_change": 0,
+            "goal_bearings": [
+              "front_left"
+            ],
+            "direct_obstacles": [
+              "blue ball",
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.777786732,
+            "critic_value_end": 0.854049563,
+            "net_value_change": 0.076262832,
+            "mean_value_change": 0.019065708,
+            "mean_td_error": 0.010865625,
+            "max_abs_td_error": 0.041542784,
+            "td_surprise_threshold": 0.043086421,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 1,
+              "text": "There is a blue ball 3 tiles in front of.\nThere is a blue ball 2 tiles in front of.\nThere is a blue ball 8 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 2,
+              "text": "There is a blue ball 3 tiles in the front-right area.\nThere is a blue ball 2 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 3,
+              "text": "There is a blue ball 1 tiles in front of.\nThere is a blue ball 2 tiles to the right.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 4,
+              "text": "There is a green goal 8 tiles in the front-left area.\nThere is a blue ball 5 tiles in the front-left area.\nThere is a blue ball 3 tiles in front of.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep5_steps_5_8",
+          "start_step": 5,
+          "end_step": 8,
+          "image_filenames": [
+            "image_episode_5_step_5.png",
+            "image_episode_5_step_6.png",
+            "image_episode_5_step_7.png",
+            "image_episode_5_step_8.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "initial navigation followed by right reorientation",
+          "boundary_reasons": [
+            "right turn completed before the next action phase",
+            "the goal became visible in the next observation"
+          ],
+          "boundary_score": 6.5,
+          "boundary_signals": {
+            "turn_completed": "turn right",
+            "goal_became_visible": true
+          },
+          "semantic_summary": {
+            "events": [
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": false,
+            "goal_start_distance": null,
+            "goal_end_distance": null,
+            "goal_distance_change": null,
+            "goal_bearings": [],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.854049563,
+            "critic_value_end": 0.861160994,
+            "net_value_change": 0.00711143,
+            "mean_value_change": 0.001777858,
+            "mean_td_error": -0.006816283,
+            "max_abs_td_error": 0.021331745,
+            "td_surprise_threshold": 0.043086421,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 5,
+              "text": "There is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 6,
+              "text": "There is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 7,
+              "text": "There is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            },
+            {
+              "step": 8,
+              "text": "There is a blue ball 3 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep5_steps_9_12",
+          "start_step": 9,
+          "end_step": 12,
+          "image_filenames": [
+            "image_episode_5_step_9.png",
+            "image_episode_5_step_10.png",
+            "image_episode_5_step_11.png",
+            "image_episode_5_step_12.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "turn left",
+            "turn right",
+            "turn right"
+          ],
+          "proposed_behavior": "reorientation while the goal is visible (right)",
+          "boundary_reasons": [
+            "the goal became visible in the next observation",
+            "right turn completed before the next action phase",
+            "absolute TD error exceeded the episode's robust surprise threshold"
+          ],
+          "boundary_score": 8.0,
+          "boundary_signals": {
+            "goal_became_visible": true,
+            "turn_completed": "turn right",
+            "critic_surprise": {
+              "abs_td_error": 0.08944294631481176,
+              "threshold": 0.04308642064094541
+            }
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 5,
+            "goal_end_distance": 5,
+            "goal_distance_change": 0,
+            "goal_bearings": [
+              "front"
+            ],
+            "direct_obstacles": [
+              "blue ball",
+              "grey wall"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.861160994,
+            "critic_value_end": 0.777403295,
+            "net_value_change": -0.083757699,
+            "mean_value_change": -0.020939425,
+            "mean_td_error": -0.02918001,
+            "max_abs_td_error": 0.089442946,
+            "td_surprise_threshold": 0.043086421,
+            "surprising_steps": [
+              12
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 9,
+              "text": "There is a green goal 5 tiles in front of.\nThere is a blue ball 4 tiles in front of.\nThere is a blue ball 2 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 10,
+              "text": "There is a green goal 5 tiles in front of.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 8 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 11,
+              "text": "There is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\n"
+            },
+            {
+              "step": 12,
+              "text": "There is a green goal 5 tiles in front of.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep5_steps_13_14",
+          "start_step": 13,
+          "end_step": 14,
+          "image_filenames": [
+            "image_episode_5_step_13.png",
+            "image_episode_5_step_14.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "turn left"
+          ],
+          "proposed_behavior": "initial navigation followed by left reorientation",
+          "boundary_reasons": [
+            "left turn completed before the next action phase",
+            "the goal became visible in the next observation",
+            "absolute TD error exceeded the episode's robust surprise threshold"
+          ],
+          "boundary_score": 8.0,
+          "boundary_signals": {
+            "turn_completed": "turn left",
+            "goal_became_visible": true,
+            "critic_surprise": {
+              "abs_td_error": 0.08336061000823969,
+              "threshold": 0.04308642064094541
+            }
+          },
+          "semantic_summary": {
+            "events": [
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": false,
+            "goal_start_distance": null,
+            "goal_end_distance": null,
+            "goal_distance_change": null,
+            "goal_bearings": [],
+            "direct_obstacles": [
+              "grey wall",
+              "blue ball"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.777403295,
+            "critic_value_end": 0.856763363,
+            "net_value_change": 0.079360068,
+            "mean_value_change": 0.039680034,
+            "mean_td_error": 0.031572042,
+            "max_abs_td_error": 0.08336061,
+            "td_surprise_threshold": 0.043086421,
+            "surprising_steps": [
+              14
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 13,
+              "text": "There is a blue ball 4 tiles in the front-left area.\nThere is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 2 tiles in the front-left area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 1 tiles to the right.\nThere is a grey wall 2 tiles to the right.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 14,
+              "text": "There is a blue ball 3 tiles to the left.\nThere is a blue ball 3 tiles in the front-left area.\nThere is a blue ball 1 tiles in front of.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 1 tiles to the right.\nThere is a grey wall 2 tiles to the right.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep5_steps_15_21",
+          "start_step": 15,
+          "end_step": 21,
+          "image_filenames": [
+            "image_episode_5_step_15.png",
+            "image_episode_5_step_16.png",
+            "image_episode_5_step_17.png",
+            "image_episode_5_step_18.png",
+            "image_episode_5_step_19.png",
+            "image_episode_5_step_20.png",
+            "image_episode_5_step_21.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward",
+            "move forward",
+            "move forward",
+            "turn left",
+            "move forward",
+            "turn right"
+          ],
+          "proposed_behavior": "goal approach with obstacle-aware reorientation",
+          "boundary_reasons": [
+            "left turn completed before the next action phase",
+            "the goal's relative bearing changed",
+            "right turn completed before the next action phase"
+          ],
+          "boundary_score": 11.75,
+          "boundary_signals": {
+            "turn_completed": [
+              "turn left",
+              "turn right"
+            ],
+            "goal_bearing_change": [
+              {
+                "before": "front_left",
+                "after": "front_right"
+              },
+              {
+                "before": "front_right",
+                "after": "right"
+              },
+              {
+                "before": "right",
+                "after": "front"
+              }
+            ]
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "reorientation action"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 6,
+            "goal_end_distance": 2,
+            "goal_distance_change": -4,
+            "goal_bearings": [
+              "front_left",
+              "front_right",
+              "right"
+            ],
+            "direct_obstacles": [
+              "grey wall",
+              "blue ball"
+            ],
+            "reward_sum": 0.0,
+            "terminal_outcome": "none"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.856763363,
+            "critic_value_end": 0.933829129,
+            "net_value_change": 0.077065766,
+            "mean_value_change": 0.011009395,
+            "mean_td_error": 0.002078542,
+            "max_abs_td_error": 0.022266118,
+            "td_surprise_threshold": 0.043086421,
+            "surprising_steps": []
+          },
+          "textual_observations": [
+            {
+              "step": 15,
+              "text": "There is a green goal 6 tiles in the front-left area.\nThere are 2 blue ball 4 tiles in the front-right areas.\nThere is a blue ball 7 tiles in the front-right area.\nThere is a blue ball 2 tiles to the right.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\n"
+            },
+            {
+              "step": 16,
+              "text": "There is a green goal 5 tiles in the front-left area.\nThere is a blue ball 3 tiles in front of.\nThere is a blue ball 1 tiles to the right.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\n"
+            },
+            {
+              "step": 17,
+              "text": "There is a green goal 4 tiles in the front-left area.\nThere is a blue ball 4 tiles in the front-right area.\nThere is a blue ball 1 tiles to the right.\nThere is a blue ball 2 tiles to the right.\nThere is a blue ball 6 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\n"
+            },
+            {
+              "step": 18,
+              "text": "There is a green goal 3 tiles in the front-left area.\nThere is a blue ball 2 tiles in front of.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 19,
+              "text": "There is a green goal 3 tiles in the front-left area.\nThere is a blue ball 1 tiles in front of.\nThere is a blue ball 5 tiles in the front-right area.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 20,
+              "text": "There is a blue ball 3 tiles to the left.\nThere is a green goal 3 tiles in the front-right area.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            },
+            {
+              "step": 21,
+              "text": "There is a green goal 2 tiles to the right.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\nThere is a grey wall 1 tiles in front of.\nThere is a grey wall 3 tiles to the right.\n"
+            }
+          ]
+        },
+        {
+          "window_id": "ep5_steps_22_23",
+          "start_step": 22,
+          "end_step": 23,
+          "image_filenames": [
+            "image_episode_5_step_22.png",
+            "image_episode_5_step_23.png"
+          ],
+          "action_pattern": [
+            "move forward",
+            "move forward"
+          ],
+          "proposed_behavior": "final goal alignment and successful goal entry",
+          "boundary_reasons": [
+            "episode ended",
+            "the final transition received a positive reward"
+          ],
+          "boundary_score": 15.0,
+          "boundary_signals": {
+            "episode_end": true,
+            "terminal_success": 0.586
+          },
+          "semantic_summary": {
+            "events": [
+              "goal visible",
+              "goal became closer",
+              "obstacle observed directly ahead",
+              "non-zero reward",
+              "terminal success"
+            ],
+            "goal_visible": true,
+            "goal_start_distance": 2,
+            "goal_end_distance": 1,
+            "goal_distance_change": -1,
+            "goal_bearings": [
+              "front"
+            ],
+            "direct_obstacles": [
+              "grey wall"
+            ],
+            "reward_sum": 0.586,
+            "terminal_outcome": "success"
+          },
+          "critic_summary": {
+            "critic_value_start": 0.933829129,
+            "critic_value_end": 0.0,
+            "net_value_change": -0.933829129,
+            "mean_value_change": -0.466914564,
+            "mean_td_error": -0.178636277,
+            "max_abs_td_error": 0.358345091,
+            "td_surprise_threshold": 0.043086421,
+            "surprising_steps": [
+              23
+            ]
+          },
+          "textual_observations": [
+            {
+              "step": 22,
+              "text": "There is a green goal 2 tiles in front of.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\n"
+            },
+            {
+              "step": 23,
+              "text": "There is a green goal 1 tiles in front of.\nThere is a grey wall 3 tiles to the left.\nThere is a grey wall 2 tiles to the left.\nThere is a grey wall 1 tiles to the left.\nThere is a grey wall 6 tiles in front of.\nThere is a grey wall 5 tiles in front of.\nThere is a grey wall 4 tiles in front of.\nThere is a grey wall 3 tiles in front of.\nThere is a grey wall 2 tiles in front of.\n"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "minigrid_semantic_dictionary": {
+    "action_semantics": {
+      "move forward": "Advance one grid cell in the current orientation when the cell is traversable.",
+      "turn left": "Rotate 90 degrees left without changing grid position.",
+      "turn right": "Rotate 90 degrees right without changing grid position.",
+      "pickup": "Pick up a portable object from the cell directly ahead when allowed.",
+      "drop": "Drop the carried object into the cell directly ahead when allowed.",
+      "toggle": "Interact with the object directly ahead, commonly opening or closing a door.",
+      "done": "Declare completion in environments that expose an explicit done action."
+    },
+    "object_semantics": {
+      "goal": "Target cell; entering it commonly terminates the episode successfully.",
+      "wall": "Impassable obstacle.",
+      "lava": "Hazard that commonly terminates the episode negatively.",
+      "door": "Potentially traversable barrier; may need toggling and sometimes a matching key.",
+      "key": "Portable object that may unlock a matching door.",
+      "ball": "Portable or blocking object depending on the task configuration.",
+      "box": "Portable or blocking object depending on the task configuration."
+    },
+    "relative_positions": {
+      "front": "Directly along the agent's current orientation.",
+      "front_left": "Visible ahead and to the left.",
+      "front_right": "Visible ahead and to the right.",
+      "left": "Lateral to the left.",
+      "right": "Lateral to the right."
+    },
+    "boundary_cues": {
+      "turn_completed": "A turn followed by a non-turn action often closes a reorientation phase.",
+      "interaction_completed": "Pickup, drop, or toggle followed by another action often closes an interaction phase.",
+      "goal_became_visible": "A new goal observation can mark a change from exploration to goal-directed navigation.",
+      "goal_bearing_changed": "A changed relative bearing can indicate reorientation.",
+      "critic_surprise": "Large absolute TD error means the transition differed from the critic's expectation; it is not automatically a semantic boundary.",
+      "reward_or_terminal": "Reward and episode termination are strong outcome boundaries."
+    }
+  }
+}

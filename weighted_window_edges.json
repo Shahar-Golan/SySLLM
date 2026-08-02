@@ -1,0 +1,4453 @@
+{
+  "schema_version": "1.0",
+  "source_candidate_pairs": "window_candidate_pairs.json",
+  "configuration": {
+    "mutual_pairs_only": true,
+    "non_mutual_factor": 0.9,
+    "include_terminal_critic": false,
+    "component_weights": {
+      "action_structure": 0.32,
+      "goal_context": 0.25,
+      "semantic_context": 0.18,
+      "outcome": 0.15,
+      "temporal_shape": 0.05,
+      "critic": 0.05
+    },
+    "formula": "edge_weight = weighted_structured_score * consistency_factor * mutual_factor",
+    "important_note": "No final graph threshold is applied here. Behavior hints and deterministic text descriptions are excluded from the edge weight. Critic similarity has low weight and terminal reset artifacts are excluded by default."
+  },
+  "statistics": {
+    "nodes": 20,
+    "input_candidate_pairs": 53,
+    "weighted_edges": 42,
+    "skipped_pairs": {
+      "non_mutual_excluded": 11
+    },
+    "edge_weight_distribution": {
+      "minimum": 0.499241,
+      "q1": 0.866192,
+      "median": 0.906139,
+      "q3": 0.945947,
+      "maximum": 0.997668,
+      "mean": 0.861403,
+      "std": 0.133238
+    }
+  },
+  "nodes": {
+    "ep1_steps_1_4": {
+      "window_id": "ep1_steps_1_4",
+      "episode_id": "1",
+      "start_step": 1,
+      "end_step": 4,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.018074,
+        "mean_td_error": -0.003756,
+        "max_abs_td_error": 0.02844,
+        "surprising_steps": []
+      }
+    },
+    "ep1_steps_5_8": {
+      "window_id": "ep1_steps_5_8",
+      "episode_id": "1",
+      "start_step": 5,
+      "end_step": 8,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front_left"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.027625,
+        "mean_td_error": -0.001626,
+        "max_abs_td_error": 0.036049,
+        "surprising_steps": []
+      }
+    },
+    "ep1_steps_9_12": {
+      "window_id": "ep1_steps_9_12",
+      "episode_id": "1",
+      "start_step": 9,
+      "end_step": 12,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "critic_surprise",
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front_right"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.017255,
+        "mean_td_error": -0.004365,
+        "max_abs_td_error": 0.050888,
+        "surprising_steps": [
+          11
+        ]
+      }
+    },
+    "ep1_steps_13_17": {
+      "window_id": "ep1_steps_13_17",
+      "episode_id": "1",
+      "start_step": 13,
+      "end_step": 17,
+      "length": 5,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn",
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "move forward",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.8,
+        "turn": 0.2
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "reorientation action",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -3.0,
+      "goal_bearings": [
+        "front",
+        "front_left",
+        "left"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.694,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward then turn then forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead reorientation action terminal success. goal closer. goal visible. goal bearing front front_left left. reorientation. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.874019,
+        "mean_td_error": -0.043288,
+        "max_abs_td_error": 0.234984,
+        "surprising_steps": [
+          17
+        ]
+      }
+    },
+    "ep2_steps_1_6": {
+      "window_id": "ep2_steps_1_6",
+      "episode_id": "2",
+      "start_step": 1,
+      "end_step": 6,
+      "length": 6,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 5
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.8333333333333334,
+        "turn": 0.16666666666666666
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.066418,
+        "mean_td_error": 0.002424,
+        "max_abs_td_error": 0.031877,
+        "surprising_steps": []
+      }
+    },
+    "ep2_steps_7_11": {
+      "window_id": "ep2_steps_7_11",
+      "episode_id": "2",
+      "start_step": 7,
+      "end_step": 11,
+      "length": 5,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.6,
+        "turn": 0.4
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front",
+        "left"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.004594,
+        "mean_td_error": -0.007967,
+        "max_abs_td_error": 0.035433,
+        "surprising_steps": []
+      }
+    },
+    "ep2_steps_12_14": {
+      "window_id": "ep2_steps_12_14",
+      "episode_id": "2",
+      "start_step": 12,
+      "end_step": 14,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.748,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.909751,
+        "mean_td_error": -0.060184,
+        "max_abs_td_error": 0.196345,
+        "surprising_steps": [
+          14
+        ]
+      }
+    },
+    "ep3_steps_1_3": {
+      "window_id": "ep3_steps_1_3",
+      "episode_id": "3",
+      "start_step": 1,
+      "end_step": 3,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.6666666666666666,
+        "turn": 0.3333333333333333
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.047362,
+        "mean_td_error": 0.007709,
+        "max_abs_td_error": 0.021023,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_4_6": {
+      "window_id": "ep3_steps_4_6",
+      "episode_id": "3",
+      "start_step": 4,
+      "end_step": 6,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.6666666666666666,
+        "turn": 0.3333333333333333
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front_left"
+      ],
+      "direct_obstacles": [
+        "blue ball"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.025981,
+        "mean_td_error": 0.000228,
+        "max_abs_td_error": 0.008271,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_7_10": {
+      "window_id": "ep3_steps_7_10",
+      "episode_id": "3",
+      "start_step": 7,
+      "end_step": 10,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -3.0,
+      "goal_bearings": [
+        "front_right",
+        "right"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_right right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.046601,
+        "mean_td_error": 0.002726,
+        "max_abs_td_error": 0.026827,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_11_13": {
+      "window_id": "ep3_steps_11_13",
+      "episode_id": "3",
+      "start_step": 11,
+      "end_step": 13,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.3333333333333333,
+        "turn": 0.6666666666666666
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "unchanged",
+      "goal_distance_change": 0.0,
+      "goal_bearings": [
+        "front",
+        "right"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "reorientation while the goal is visible (right)",
+      "deterministic_description": "actions forward then turn. events goal visible obstacle observed directly ahead reorientation action. goal unchanged. goal visible. goal bearing front right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": -0.001612,
+        "mean_td_error": -0.00944,
+        "max_abs_td_error": 0.030699,
+        "surprising_steps": []
+      }
+    },
+    "ep3_steps_14_16": {
+      "window_id": "ep3_steps_14_16",
+      "episode_id": "3",
+      "start_step": 14,
+      "end_step": 16,
+      "length": 3,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -2.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.712,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.897386,
+        "mean_td_error": -0.068056,
+        "max_abs_td_error": 0.233506,
+        "surprising_steps": [
+          16
+        ]
+      }
+    },
+    "ep4_steps_1_6": {
+      "window_id": "ep4_steps_1_6",
+      "episode_id": "4",
+      "start_step": 1,
+      "end_step": 6,
+      "length": 6,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 5
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.8333333333333334,
+        "turn": 0.16666666666666666
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.07662,
+        "mean_td_error": 0.004173,
+        "max_abs_td_error": 0.039259,
+        "surprising_steps": []
+      }
+    },
+    "ep4_steps_7_11": {
+      "window_id": "ep4_steps_7_11",
+      "episode_id": "4",
+      "start_step": 7,
+      "end_step": 11,
+      "length": 5,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 5
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -4.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.802,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.912614,
+        "mean_td_error": -0.029534,
+        "max_abs_td_error": 0.141917,
+        "surprising_steps": [
+          11
+        ]
+      }
+    },
+    "ep5_steps_1_4": {
+      "window_id": "ep5_steps_1_4",
+      "episode_id": "5",
+      "start_step": 1,
+      "end_step": 4,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.5,
+        "turn": 0.5
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "unchanged",
+      "goal_distance_change": 0.0,
+      "goal_bearings": [
+        "front_left"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "reorientation while the goal is visible (left)",
+      "deterministic_description": "actions forward then turn. events goal visible obstacle observed directly ahead reorientation action. goal unchanged. goal visible. goal bearing front_left. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.076263,
+        "mean_td_error": 0.010866,
+        "max_abs_td_error": 0.041543,
+        "surprising_steps": []
+      }
+    },
+    "ep5_steps_5_8": {
+      "window_id": "ep5_steps_5_8",
+      "episode_id": "5",
+      "start_step": 5,
+      "end_step": 8,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 3
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.75,
+        "turn": 0.25
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by right reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.007111,
+        "mean_td_error": -0.006816,
+        "max_abs_td_error": 0.021332,
+        "surprising_steps": []
+      }
+    },
+    "ep5_steps_9_12": {
+      "window_id": "ep5_steps_9_12",
+      "episode_id": "5",
+      "start_step": 9,
+      "end_step": 12,
+      "length": 4,
+      "abstract_actions": [
+        "forward",
+        "turn",
+        "turn",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "turn right",
+          "count": 2
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.25,
+        "turn": 0.75
+      },
+      "turn_signature": [
+        "turn",
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "critic_surprise",
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "unchanged",
+      "goal_distance_change": 0.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "reorientation while the goal is visible (right)",
+      "deterministic_description": "actions forward then turn. events goal visible obstacle observed directly ahead reorientation action. goal unchanged. goal visible. goal bearing front. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": -0.083758,
+        "mean_td_error": -0.02918,
+        "max_abs_td_error": 0.089443,
+        "surprising_steps": [
+          12
+        ]
+      }
+    },
+    "ep5_steps_13_14": {
+      "window_id": "ep5_steps_13_14",
+      "episode_id": "5",
+      "start_step": 13,
+      "end_step": 14,
+      "length": 2,
+      "abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.5,
+        "turn": 0.5
+      },
+      "turn_signature": [
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "critic_surprise",
+        "goal_became_visible",
+        "turn_completed"
+      ],
+      "goal_visible": false,
+      "goal_progress": "unknown",
+      "goal_distance_change": null,
+      "goal_bearings": [],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "initial navigation followed by left reorientation",
+      "deterministic_description": "actions forward then turn. events obstacle observed directly ahead reorientation action. goal unknown. goal not visible. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.07936,
+        "mean_td_error": 0.031572,
+        "max_abs_td_error": 0.083361,
+        "surprising_steps": [
+          14
+        ]
+      }
+    },
+    "ep5_steps_15_21": {
+      "window_id": "ep5_steps_15_21",
+      "episode_id": "5",
+      "start_step": 15,
+      "end_step": 21,
+      "length": 7,
+      "abstract_actions": [
+        "forward",
+        "forward",
+        "forward",
+        "forward",
+        "turn",
+        "forward",
+        "turn"
+      ],
+      "compressed_actions": [
+        "move forward",
+        "turn left",
+        "move forward",
+        "turn right"
+      ],
+      "compressed_abstract_actions": [
+        "forward",
+        "turn",
+        "forward",
+        "turn"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 4
+        },
+        {
+          "action": "turn left",
+          "count": 1
+        },
+        {
+          "action": "move forward",
+          "count": 1
+        },
+        {
+          "action": "turn right",
+          "count": 1
+        }
+      ],
+      "action_histogram": {
+        "forward": 0.7142857142857143,
+        "turn": 0.2857142857142857
+      },
+      "turn_signature": [
+        "turn",
+        "turn"
+      ],
+      "interaction_signature": [],
+      "has_reorientation": true,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "obstacle observed directly ahead",
+        "reorientation action"
+      ],
+      "boundary_signal_names": [
+        "goal_bearing_change",
+        "turn_completed"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -4.0,
+      "goal_bearings": [
+        "front_left",
+        "front_right",
+        "right"
+      ],
+      "direct_obstacles": [
+        "blue ball",
+        "grey wall"
+      ],
+      "reward_sum": 0.0,
+      "reward_category": "zero",
+      "terminal_outcome": "none",
+      "is_terminal": false,
+      "behavior_hint": "goal approach with obstacle-aware reorientation",
+      "deterministic_description": "actions forward then turn then forward then turn. events goal became closer goal visible obstacle observed directly ahead reorientation action. goal closer. goal visible. goal bearing front_left front_right right. reorientation. terminal none. reward zero",
+      "critic": {
+        "net_value_change": 0.077066,
+        "mean_td_error": 0.002079,
+        "max_abs_td_error": 0.022266,
+        "surprising_steps": []
+      }
+    },
+    "ep5_steps_22_23": {
+      "window_id": "ep5_steps_22_23",
+      "episode_id": "5",
+      "start_step": 22,
+      "end_step": 23,
+      "length": 2,
+      "abstract_actions": [
+        "forward",
+        "forward"
+      ],
+      "compressed_actions": [
+        "move forward"
+      ],
+      "compressed_abstract_actions": [
+        "forward"
+      ],
+      "run_length_actions": [
+        {
+          "action": "move forward",
+          "count": 2
+        }
+      ],
+      "action_histogram": {
+        "forward": 1.0
+      },
+      "turn_signature": [],
+      "interaction_signature": [],
+      "has_reorientation": false,
+      "semantic_events": [
+        "goal became closer",
+        "goal visible",
+        "non-zero reward",
+        "obstacle observed directly ahead",
+        "terminal success"
+      ],
+      "boundary_signal_names": [
+        "episode_end",
+        "terminal_success"
+      ],
+      "goal_visible": true,
+      "goal_progress": "closer",
+      "goal_distance_change": -1.0,
+      "goal_bearings": [
+        "front"
+      ],
+      "direct_obstacles": [
+        "grey wall"
+      ],
+      "reward_sum": 0.586,
+      "reward_category": "positive",
+      "terminal_outcome": "success",
+      "is_terminal": true,
+      "behavior_hint": "final goal alignment and successful goal entry",
+      "deterministic_description": "actions forward. events goal became closer goal visible non-zero reward obstacle observed directly ahead terminal success. goal closer. goal visible. goal bearing front. terminal success. reward positive",
+      "critic": {
+        "net_value_change": -0.933829,
+        "mean_td_error": -0.178636,
+        "max_abs_td_error": 0.358345,
+        "surprising_steps": [
+          23
+        ]
+      }
+    }
+  },
+  "edges": [
+    {
+      "source": "ep2_steps_1_6",
+      "target": "ep4_steps_1_6",
+      "source_episode": "2",
+      "target_episode": "4",
+      "weight": 0.997668,
+      "base_structured_score": 0.997668,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.97608,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 1.0,
+        "goal_context": 1.0,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 1.0,
+        "critic": 0.953365
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 1.0,
+          "turn_count": 1.0,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.960642,
+          "max_abs_td_error": 0.924158,
+          "net_value_change": 0.975295
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_1_4",
+      "target": "ep5_steps_5_8",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.988208,
+      "base_structured_score": 0.988208,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.967,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 1.0,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 1.0,
+        "critic": 0.944168
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 1.0,
+          "turn_count": 1.0,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.932159,
+          "max_abs_td_error": 0.926867,
+          "net_value_change": 0.973477
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_12_14",
+      "target": "ep3_steps_14_16",
+      "source_episode": "2",
+      "target_episode": "3",
+      "weight": 0.987674,
+      "base_structured_score": 0.987674,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.967473,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 1.0,
+        "goal_context": 1.0,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 1.0,
+        "critic": 0.753484
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 1.0,
+          "turn_count": 1.0,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.834664,
+          "max_abs_td_error": 0.672304
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_1_4",
+      "target": "ep3_steps_1_3",
+      "source_episode": "1",
+      "target_episode": "3",
+      "weight": 0.972896,
+      "base_structured_score": 0.972896,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.944663,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.950556,
+        "goal_context": 1.0,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.9,
+        "critic": 0.874365
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.989949,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 1.0,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.768578,
+          "max_abs_td_error": 0.923812,
+          "net_value_change": 0.930704
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_5_8",
+      "target": "ep3_steps_4_6",
+      "source_episode": "1",
+      "target_episode": "3",
+      "weight": 0.965136,
+      "base_structured_score": 0.965136,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.958068,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.950556,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.9,
+        "critic": 0.899168
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.989949,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 1.0,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.958329,
+          "max_abs_td_error": 0.743198,
+          "net_value_change": 0.995977
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_1_6",
+      "target": "ep5_steps_5_8",
+      "source_episode": "2",
+      "target_episode": "5",
+      "weight": 0.965108,
+      "base_structured_score": 0.965108,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.934208,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.93435,
+        "goal_context": 1.0,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.855655
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.992278,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.808858,
+          "max_abs_td_error": 0.893448,
+          "net_value_change": 0.864658
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep3_steps_1_3",
+      "target": "ep5_steps_5_8",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.963831,
+      "base_structured_score": 0.963831,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.93854,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.950556,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.9,
+        "critic": 0.873053
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.989949,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 1.0,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.716437,
+          "max_abs_td_error": 0.996704,
+          "net_value_change": 0.906019
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep4_steps_1_6",
+      "target": "ep5_steps_5_8",
+      "source_episode": "4",
+      "target_episode": "5",
+      "weight": 0.963092,
+      "base_structured_score": 0.963092,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.929331,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.93435,
+        "goal_context": 1.0,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.815335
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.992278,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.777023,
+          "max_abs_td_error": 0.825687,
+          "net_value_change": 0.843297
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_1_4",
+      "target": "ep2_steps_1_6",
+      "source_episode": "1",
+      "target_episode": "2",
+      "weight": 0.958657,
+      "base_structured_score": 0.958657,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.933933,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.93435,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.906628
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.992278,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.867725,
+          "max_abs_td_error": 0.963944,
+          "net_value_change": 0.888217
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_1_4",
+      "target": "ep4_steps_1_6",
+      "source_episode": "1",
+      "target_episode": "4",
+      "weight": 0.956503,
+      "base_structured_score": 0.956503,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.927569,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.93435,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.863561
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.992278,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.833573,
+          "max_abs_td_error": 0.890836,
+          "net_value_change": 0.866273
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_5_8",
+      "target": "ep3_steps_7_10",
+      "source_episode": "1",
+      "target_episode": "3",
+      "weight": 0.947339,
+      "base_structured_score": 0.947339,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.922684,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 1.0,
+        "goal_context": 0.84098,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 1.0,
+        "critic": 0.921873
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 1.0,
+          "turn_count": 1.0,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.5,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.904916,
+          "max_abs_td_error": 0.906167,
+          "net_value_change": 0.954537
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_9_12",
+      "target": "ep3_steps_4_6",
+      "source_episode": "1",
+      "target_episode": "3",
+      "weight": 0.94177,
+      "base_structured_score": 0.94177,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.894103,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.950556,
+        "goal_context": 1.0,
+        "semantic_context": 0.837272,
+        "outcome": 1.0,
+        "temporal_shape": 0.9,
+        "critic": 0.837662
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.989949,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 1.0,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.549089,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.899923,
+          "max_abs_td_error": 0.634233,
+          "net_value_change": 0.978831
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_1_6",
+      "target": "ep3_steps_1_3",
+      "source_episode": "2",
+      "target_episode": "3",
+      "weight": 0.941127,
+      "base_structured_score": 0.941127,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.916341,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.889429,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.8,
+        "critic": 0.910197
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.964764,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.666667,
+          "turn_count": 1.0,
+          "length": 0.5
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.5,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.885739,
+          "max_abs_td_error": 0.890503,
+          "net_value_change": 0.95435
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep3_steps_1_3",
+      "target": "ep4_steps_1_6",
+      "source_episode": "3",
+      "target_episode": "4",
+      "weight": 0.940213,
+      "base_structured_score": 0.940213,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.913695,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.889429,
+        "goal_context": 1.0,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.8,
+        "critic": 0.891922
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.964764,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.666667,
+          "turn_count": 1.0,
+          "length": 0.5
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.5,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.922028,
+          "max_abs_td_error": 0.822965,
+          "net_value_change": 0.930772
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep3_steps_1_3",
+      "target": "ep5_steps_13_14",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.931043,
+      "base_structured_score": 0.931043,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.907326,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.921272,
+        "goal_context": 1.0,
+        "semantic_context": 0.884974,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.672156
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.948683,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.539897,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.578193,
+          "max_abs_td_error": 0.513735,
+          "net_value_change": 0.92454
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_9_12",
+      "target": "ep3_steps_7_10",
+      "source_episode": "1",
+      "target_episode": "3",
+      "weight": 0.923515,
+      "base_structured_score": 0.923515,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.934673,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 1.0,
+        "goal_context": 0.84098,
+        "semantic_context": 0.837272,
+        "outcome": 1.0,
+        "temporal_shape": 1.0,
+        "critic": 0.851215
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 1.0,
+          "turn_count": 1.0,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.5,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.549089,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.849765,
+          "max_abs_td_error": 0.773307,
+          "net_value_change": 0.930572
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_12_14",
+      "target": "ep4_steps_7_11",
+      "source_episode": "2",
+      "target_episode": "4",
+      "weight": 0.919841,
+      "base_structured_score": 0.919841,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.922562,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.9225,
+        "goal_context": 0.905182,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.84,
+        "critic": 0.526905
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.75,
+          "turn_count": 1.0,
+          "length": 0.6
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.6,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.49477,
+          "max_abs_td_error": 0.559041
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep3_steps_14_16",
+      "target": "ep5_steps_22_23",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.916872,
+      "base_structured_score": 0.916872,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.924458,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.936667,
+        "goal_context": 0.94098,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.171217
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.078969,
+          "max_abs_td_error": 0.263465
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": [
+        "different critic-surprise magnitude"
+      ]
+    },
+    {
+      "source": "ep2_steps_12_14",
+      "target": "ep5_steps_22_23",
+      "source_episode": "2",
+      "target_episode": "5",
+      "weight": 0.914388,
+      "base_structured_score": 0.914388,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.924359,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.936667,
+        "goal_context": 0.94098,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.866667,
+        "critic": 0.121521
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.8,
+          "turn_count": 1.0,
+          "length": 0.666667
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.666667,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.065913,
+          "max_abs_td_error": 0.177128
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": [
+        "different critic-surprise magnitude"
+      ]
+    },
+    {
+      "source": "ep3_steps_14_16",
+      "target": "ep4_steps_7_11",
+      "source_episode": "3",
+      "target_episode": "4",
+      "weight": 0.913216,
+      "base_structured_score": 0.913216,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.919794,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.9225,
+        "goal_context": 0.905182,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.84,
+        "critic": 0.394406
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.75,
+          "turn_count": 1.0,
+          "length": 0.6
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.6,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.412967,
+          "max_abs_td_error": 0.375845
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_1_4",
+      "target": "ep5_steps_13_14",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.908176,
+      "base_structured_score": 0.908176,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.881259,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.868328,
+        "goal_context": 1.0,
+        "semantic_context": 0.884974,
+        "outcome": 1.0,
+        "temporal_shape": 0.8,
+        "critic": 0.620321
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.894427,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.666667,
+          "turn_count": 1.0,
+          "length": 0.5
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.539897,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.5,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.444387,
+          "max_abs_td_error": 0.556104,
+          "net_value_change": 0.860473
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_5_8",
+      "target": "ep2_steps_7_11",
+      "source_episode": "1",
+      "target_episode": "2",
+      "weight": 0.904102,
+      "base_structured_score": 0.904102,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.915872,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.902762,
+        "goal_context": 0.8,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.77,
+        "critic": 0.934352
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.964764,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.888889,
+          "turn_count": 0.5,
+          "length": 0.8
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.8,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.864524,
+          "max_abs_td_error": 0.99344,
+          "net_value_change": 0.945093
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_7_11",
+      "target": "ep3_steps_7_10",
+      "source_episode": "2",
+      "target_episode": "3",
+      "weight": 0.893572,
+      "base_structured_score": 0.893572,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.887546,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.902762,
+        "goal_context": 0.807646,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.77,
+        "critic": 0.865532
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.964764,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.888889,
+          "turn_count": 0.5,
+          "length": 0.8
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.333333,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.8,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.782321,
+          "max_abs_td_error": 0.91215,
+          "net_value_change": 0.902126
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep3_steps_11_13",
+      "target": "ep5_steps_9_12",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.884021,
+      "base_structured_score": 0.884021,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.89076,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.917223,
+        "goal_context": 0.9,
+        "semantic_context": 0.79107,
+        "outcome": 1.0,
+        "temporal_shape": 0.8,
+        "critic": 0.662337
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.989949,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 0.666667,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.5,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.164279,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 0.666667
+        },
+        "critic": {
+          "mean_td_error": 0.635597,
+          "max_abs_td_error": 0.533846,
+          "net_value_change": 0.817567
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unchanged",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep1_steps_9_12",
+      "target": "ep2_steps_7_11",
+      "source_episode": "1",
+      "target_episode": "2",
+      "weight": 0.882724,
+      "base_structured_score": 0.882724,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.900174,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.902762,
+        "goal_context": 0.8,
+        "semantic_context": 0.887272,
+        "outcome": 1.0,
+        "temporal_shape": 0.77,
+        "critic": 0.912616
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.964764,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.888889,
+          "turn_count": 0.5,
+          "length": 0.8
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.549089,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.8,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.920632,
+          "max_abs_td_error": 0.847785,
+          "net_value_change": 0.969432
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep4_steps_1_6",
+      "target": "ep5_steps_13_14",
+      "source_episode": "4",
+      "target_episode": "5",
+      "weight": 0.88135,
+      "base_structured_score": 0.88135,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.858671,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.807948,
+        "goal_context": 1.0,
+        "semantic_context": 0.834974,
+        "outcome": 1.0,
+        "temporal_shape": 0.733333,
+        "critic": 0.716888
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.83205,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.5,
+          "turn_count": 1.0,
+          "length": 0.333333
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.539897,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.333333,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.533111,
+          "max_abs_td_error": 0.624249,
+          "net_value_change": 0.993304
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep3_steps_11_13",
+      "target": "ep5_steps_1_4",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.880543,
+      "base_structured_score": 0.880543,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.868032,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.938176,
+        "goal_context": 0.8,
+        "semantic_context": 0.812542,
+        "outcome": 1.0,
+        "temporal_shape": 0.9,
+        "critic": 0.781388
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.948683,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 1.0,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.250168,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.627391,
+          "max_abs_td_error": 0.890598,
+          "net_value_change": 0.826174
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unchanged",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_1_6",
+      "target": "ep5_steps_13_14",
+      "source_episode": "2",
+      "target_episode": "5",
+      "weight": 0.879802,
+      "base_structured_score": 0.879802,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.855839,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.807948,
+        "goal_context": 1.0,
+        "semantic_context": 0.834974,
+        "outcome": 1.0,
+        "temporal_shape": 0.733333,
+        "critic": 0.685933
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.83205,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.5,
+          "turn_count": 1.0,
+          "length": 0.333333
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.539897,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.333333,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.512128,
+          "max_abs_td_error": 0.576905,
+          "net_value_change": 0.968764
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: unknown",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep2_steps_7_11",
+      "target": "ep3_steps_4_6",
+      "source_episode": "2",
+      "target_episode": "3",
+      "weight": 0.876051,
+      "base_structured_score": 0.876051,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.882847,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.870183,
+        "goal_context": 0.8,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.69,
+        "critic": 0.841838
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.992278,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.75,
+          "turn_count": 0.5,
+          "length": 0.6
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.0,
+          "distance_change_magnitude": 1.0,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.6,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.828498,
+          "max_abs_td_error": 0.748106,
+          "net_value_change": 0.94891
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": []
+    },
+    {
+      "source": "ep4_steps_7_11",
+      "target": "ep5_steps_22_23",
+      "source_episode": "4",
+      "target_episode": "5",
+      "weight": 0.872387,
+      "base_structured_score": 0.872387,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.899003,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.875714,
+        "goal_context": 0.88347,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.76,
+        "critic": 0.065817
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 1.0,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.571429,
+          "turn_count": 1.0,
+          "length": 0.4
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.22313,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.4,
+          "action_phase_count": 1.0,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.032612,
+          "max_abs_td_error": 0.099022
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": [
+        "different critic-surprise magnitude"
+      ]
+    },
+    {
+      "source": "ep3_steps_7_10",
+      "target": "ep5_steps_15_21",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.870131,
+      "base_structured_score": 0.870131,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.89095,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 1
+      },
+      "component_scores": {
+        "action_structure": 0.749049,
+        "goal_context": 0.94098,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.528571,
+        "critic": 0.955238
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.998274,
+          "compressed_sequence": 0.666667,
+          "full_sequence": 0.727273,
+          "turn_count": 0.5,
+          "length": 0.571429
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.571429,
+          "action_phase_count": 0.5,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.985256,
+          "max_abs_td_error": 0.952437,
+          "net_value_change": 0.928022
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep2_steps_7_11",
+      "target": "ep5_steps_15_21",
+      "source_episode": "2",
+      "target_episode": "5",
+      "weight": 0.864879,
+      "base_structured_score": 0.864879,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.841364,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 5
+      },
+      "component_scores": {
+        "action_structure": 0.823327,
+        "goal_context": 0.771849,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.735714,
+        "critic": 0.833329
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.97855,
+          "compressed_sequence": 0.666667,
+          "full_sequence": 0.833333,
+          "turn_count": 1.0,
+          "length": 0.714286
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.333333,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.714286,
+          "action_phase_count": 0.5,
+          "turn_count": 1.0
+        },
+        "critic": {
+          "mean_td_error": 0.794028,
+          "max_abs_td_error": 0.868765,
+          "net_value_change": 0.837192
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep1_steps_5_8",
+      "target": "ep5_steps_15_21",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.841876,
+      "base_structured_score": 0.841876,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.86822,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.749049,
+        "goal_context": 0.805182,
+        "semantic_context": 1.0,
+        "outcome": 1.0,
+        "temporal_shape": 0.528571,
+        "critic": 0.889118
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.998274,
+          "compressed_sequence": 0.666667,
+          "full_sequence": 0.727273,
+          "turn_count": 0.5,
+          "length": 0.571429
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.5,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.571429,
+          "action_phase_count": 0.5,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.918458,
+          "max_abs_td_error": 0.863066,
+          "net_value_change": 0.885831
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep3_steps_4_6",
+      "target": "ep5_steps_15_21",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.819746,
+      "base_structured_score": 0.819746,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.848499,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.715154,
+        "goal_context": 0.805182,
+        "semantic_context": 0.95,
+        "outcome": 1.0,
+        "temporal_shape": 0.471429,
+        "critic": 0.900592
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.996546,
+          "compressed_sequence": 0.666667,
+          "full_sequence": 0.6,
+          "turn_count": 0.5,
+          "length": 0.428571
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.5,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 1.0,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.428571,
+          "action_phase_count": 0.5,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.958395,
+          "max_abs_td_error": 0.861114,
+          "net_value_change": 0.882267
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep1_steps_9_12",
+      "target": "ep5_steps_15_21",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.818172,
+      "base_structured_score": 0.818172,
+      "consistency_factor": 1.0,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.852331,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.749049,
+        "goal_context": 0.805182,
+        "semantic_context": 0.887272,
+        "outcome": 1.0,
+        "temporal_shape": 0.528571,
+        "critic": 0.820866
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.998274,
+          "compressed_sequence": 0.666667,
+          "full_sequence": 0.727273,
+          "turn_count": 0.5,
+          "length": 0.571429
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.5,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 1.0,
+          "boundary_signals": 0.549089,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.571429,
+          "action_phase_count": 0.5,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.862482,
+          "max_abs_td_error": 0.736526,
+          "net_value_change": 0.863591
+        }
+      },
+      "penalties": [],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep1_steps_5_8",
+      "target": "ep5_steps_1_4",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.660478,
+      "base_structured_score": 0.805461,
+      "consistency_factor": 0.82,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.784871,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 2
+      },
+      "component_scores": {
+        "action_structure": 0.880828,
+        "goal_context": 0.710182,
+        "semantic_context": 0.614055,
+        "outcome": 1.0,
+        "temporal_shape": 0.85,
+        "critic": 0.860411
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.894427,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.75,
+          "turn_count": 0.5,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 0.35,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 0.694636,
+          "boundary_signals": 0.250168,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.750668,
+          "max_abs_td_error": 0.942989,
+          "net_value_change": 0.887577
+        }
+      },
+      "penalties": [
+        {
+          "name": "different_goal_progress",
+          "multiplier": 0.82,
+          "reason": "The goal-progress categories differ."
+        }
+      ],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different goal progress: closer vs unchanged"
+      ]
+    },
+    {
+      "source": "ep1_steps_9_12",
+      "target": "ep5_steps_1_4",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.655859,
+      "base_structured_score": 0.799829,
+      "consistency_factor": 0.82,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.729711,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 5
+      },
+      "component_scores": {
+        "action_structure": 0.880828,
+        "goal_context": 0.710182,
+        "semantic_context": 0.592583,
+        "outcome": 1.0,
+        "temporal_shape": 0.85,
+        "critic": 0.825062
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.894427,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.75,
+          "turn_count": 0.5,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 0.35,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 0.694636,
+          "boundary_signals": 0.164279,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.704918,
+          "max_abs_td_error": 0.904977,
+          "net_value_change": 0.865293
+        }
+      },
+      "penalties": [
+        {
+          "name": "different_goal_progress",
+          "multiplier": 0.82,
+          "reason": "The goal-progress categories differ."
+        }
+      ],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching terminal outcome: none",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different goal progress: closer vs unchanged"
+      ]
+    },
+    {
+      "source": "ep3_steps_4_6",
+      "target": "ep5_steps_1_4",
+      "source_episode": "3",
+      "target_episode": "5",
+      "weight": 0.648014,
+      "base_structured_score": 0.790261,
+      "consistency_factor": 0.82,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.774419,
+        "rank_source_to_target": 5,
+        "rank_target_to_source": 3
+      },
+      "component_scores": {
+        "action_structure": 0.888176,
+        "goal_context": 0.710182,
+        "semantic_context": 0.564055,
+        "outcome": 1.0,
+        "temporal_shape": 0.75,
+        "critic": 0.789381
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.948683,
+          "compressed_sequence": 1.0,
+          "full_sequence": 0.857143,
+          "turn_count": 0.5,
+          "length": 0.75
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 0.35,
+          "bearing": 1.0,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 1.0
+        },
+        "semantic_context": {
+          "events": 0.694636,
+          "boundary_signals": 0.250168,
+          "obstacle_types": 0.5
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.75,
+          "action_phase_count": 1.0,
+          "turn_count": 0.5
+        },
+        "critic": {
+          "mean_td_error": 0.78331,
+          "max_abs_td_error": 0.700828,
+          "net_value_change": 0.884006
+        }
+      },
+      "penalties": [
+        {
+          "name": "different_goal_progress",
+          "multiplier": 0.82,
+          "reason": "The goal-progress categories differ."
+        }
+      ],
+      "agreements": [
+        "identical compressed action skeleton",
+        "matching goal-visibility status",
+        "matching terminal outcome: none"
+      ],
+      "disagreements": [
+        "different goal progress: closer vs unchanged"
+      ]
+    },
+    {
+      "source": "ep1_steps_13_17",
+      "target": "ep4_steps_7_11",
+      "source_episode": "1",
+      "target_episode": "4",
+      "weight": 0.550211,
+      "base_structured_score": 0.764182,
+      "consistency_factor": 0.72,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.807315,
+        "rank_source_to_target": 2,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.686043,
+        "goal_context": 0.707646,
+        "semantic_context": 0.918095,
+        "outcome": 1.0,
+        "temporal_shape": 0.5,
+        "critic": 0.549594
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.970143,
+          "compressed_sequence": 0.5,
+          "full_sequence": 0.8,
+          "turn_count": 0.0,
+          "length": 1.0
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.333333,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 0.0
+        },
+        "semantic_context": {
+          "events": 0.873992,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 1.0,
+          "action_phase_count": 0.333333,
+          "turn_count": 0.0
+        },
+        "critic": {
+          "mean_td_error": 0.729231,
+          "max_abs_td_error": 0.369957
+        }
+      },
+      "penalties": [
+        {
+          "name": "reorientation_mismatch",
+          "multiplier": 0.72,
+          "reason": "Only one window includes a reorientation phase."
+        }
+      ],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep1_steps_13_17",
+      "target": "ep3_steps_14_16",
+      "source_episode": "1",
+      "target_episode": "3",
+      "weight": 0.541633,
+      "base_structured_score": 0.752268,
+      "consistency_factor": 0.72,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.808249,
+        "rank_source_to_target": 1,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.638543,
+        "goal_context": 0.707646,
+        "semantic_context": 0.918095,
+        "outcome": 1.0,
+        "temporal_shape": 0.34,
+        "critic": 0.775318
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.970143,
+          "compressed_sequence": 0.5,
+          "full_sequence": 0.75,
+          "turn_count": 0.0,
+          "length": 0.6
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.333333,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 0.0
+        },
+        "semantic_context": {
+          "events": 0.873992,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.6,
+          "action_phase_count": 0.333333,
+          "turn_count": 0.0
+        },
+        "critic": {
+          "mean_td_error": 0.566304,
+          "max_abs_td_error": 0.984332
+        }
+      },
+      "penalties": [
+        {
+          "name": "reorientation_mismatch",
+          "multiplier": 0.72,
+          "reason": "Only one window includes a reorientation phase."
+        }
+      ],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success",
+        "similar critic-surprise magnitude"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep1_steps_13_17",
+      "target": "ep2_steps_12_14",
+      "source_episode": "1",
+      "target_episode": "2",
+      "weight": 0.537846,
+      "base_structured_score": 0.747009,
+      "consistency_factor": 0.72,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.792382,
+        "rank_source_to_target": 3,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.638543,
+        "goal_context": 0.707646,
+        "semantic_context": 0.918095,
+        "outcome": 1.0,
+        "temporal_shape": 0.34,
+        "critic": 0.670126
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.970143,
+          "compressed_sequence": 0.5,
+          "full_sequence": 0.75,
+          "turn_count": 0.0,
+          "length": 0.6
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.333333,
+          "distance_change_magnitude": 0.606531,
+          "reorientation": 0.0
+        },
+        "semantic_context": {
+          "events": 0.873992,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.6,
+          "action_phase_count": 0.333333,
+          "turn_count": 0.0
+        },
+        "critic": {
+          "mean_td_error": 0.678481,
+          "max_abs_td_error": 0.661771
+        }
+      },
+      "penalties": [
+        {
+          "name": "reorientation_mismatch",
+          "multiplier": 0.72,
+          "reason": "Only one window includes a reorientation phase."
+        }
+      ],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": [
+        "different compressed action skeleton"
+      ]
+    },
+    {
+      "source": "ep1_steps_13_17",
+      "target": "ep5_steps_22_23",
+      "source_episode": "1",
+      "target_episode": "5",
+      "weight": 0.499241,
+      "base_structured_score": 0.693391,
+      "consistency_factor": 0.72,
+      "mutual_factor": 1.0,
+      "mutual_top_q": true,
+      "retrieval": {
+        "preliminary_similarity": 0.7627,
+        "rank_source_to_target": 4,
+        "rank_target_to_source": 4
+      },
+      "component_scores": {
+        "action_structure": 0.591757,
+        "goal_context": 0.671849,
+        "semantic_context": 0.918095,
+        "outcome": 1.0,
+        "temporal_shape": 0.26,
+        "critic": 0.156189
+      },
+      "component_details": {
+        "action_structure": {
+          "histogram": 0.970143,
+          "compressed_sequence": 0.5,
+          "full_sequence": 0.571429,
+          "turn_count": 0.0,
+          "length": 0.4
+        },
+        "goal_context": {
+          "visibility": 1.0,
+          "progress": 1.0,
+          "bearing": 0.333333,
+          "distance_change_magnitude": 0.367879,
+          "reorientation": 0.0
+        },
+        "semantic_context": {
+          "events": 0.873992,
+          "boundary_signals": 1.0,
+          "obstacle_types": 1.0
+        },
+        "outcome": {
+          "terminal_outcome": 1.0,
+          "reward_category": 1.0,
+          "terminal_flag": 1.0
+        },
+        "temporal_shape": {
+          "window_length": 0.4,
+          "action_phase_count": 0.333333,
+          "turn_count": 0.0
+        },
+        "critic": {
+          "mean_td_error": 0.044721,
+          "max_abs_td_error": 0.267658
+        }
+      },
+      "penalties": [
+        {
+          "name": "reorientation_mismatch",
+          "multiplier": 0.72,
+          "reason": "Only one window includes a reorientation phase."
+        }
+      ],
+      "agreements": [
+        "matching goal-visibility status",
+        "matching goal progress: closer",
+        "strong overlap in semantic event labels",
+        "matching terminal outcome: success"
+      ],
+      "disagreements": [
+        "different compressed action skeleton",
+        "different critic-surprise magnitude"
+      ]
+    }
+  ]
+}
